@@ -1,0 +1,62 @@
+{
+  "timestamp": "20260402_154740",
+  "model_name": "resnet18",
+  "training": {
+    "best_epoch": 17,
+    "best_val_f1": 0.9967272525724316,
+    "num_epochs": 20
+  },
+  "crc": {
+    "alpha": 0.005,
+    "threshold_strategy": "lagrangian",
+    "optimal_lambda": 0.9894241094589233,
+    "per_class_lambdas": {
+      "0": "0.9982065",
+      "1": "0.9996662",
+      "2": "0.98064166",
+      "3": "0.97634107",
+      "4": "0.9781466",
+      "5": "0.99993706",
+      "6": "0.9784894",
+      "7": "0.99942833"
+    },
+    "per_class_risks": {
+      "0": 4.3844265170115746e-05,
+      "1": 0.0,
+      "2": 0.001052262364082778,
+      "3": 0.00021922132585057875,
+      "4": 0.0006576639775517362,
+      "5": 4.3844265170115746e-05,
+      "6": 0.0007015082427218519,
+      "7": 8.768853034023149e-05
+    },
+    "calibration_risk": 0.0028060329708874078,
+    "calibration_size": 2851
+  },
+  "test_results": {
+    "num_samples": 5703,
+    "optimal_lambda": 0.9894241094589233,
+    "threshold_strategy": "lagrangian",
+    "per_class_lambdas": {
+      "0": "0.9982065",
+      "1": "0.9996662",
+      "2": "0.98064166",
+      "3": "0.97634107",
+      "4": "0.9781466",
+      "5": "0.99993706",
+      "6": "0.9784894",
+      "7": "0.99942833"
+    },
+    "risk_budget_alpha": 0.005,
+    "empirical_weighted_fnr": 0.0035507627564439767,
+    "risk_satisfied": true,
+    "critical_defects": {
+      "total_positives": 13100,
+      "true_positives": 12938,
+      "false_negatives": 162,
+      "false_positives": 19,
+      "recall": 0.9876335877862595,
+      "precision": 0.9985336111754264
+    }
+  }
+}

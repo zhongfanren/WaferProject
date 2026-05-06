@@ -1,0 +1,10 @@
+[
+  {
+    "model": "simple_cnn",
+    "description": "Simple CNN (Baseline)",
+    "pretrained": false,
+    "status": "success",
+    "time": "0h 0m 14s",
+    "time_seconds": 14.010658025741577
+  }
+]

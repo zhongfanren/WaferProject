@@ -1,0 +1,3599 @@
+{
+  "timestamp": "2026-04-30 22:21:05",
+  "alpha": 0.005,
+  "models": [
+    "simple_cnn",
+    "resnet18",
+    "convnext_tiny",
+    "deit_s"
+  ],
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "model_results": {
+    "simple_cnn": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.0032219884271436085,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.979834157680824,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 12953,
+            "false_negatives": 147,
+            "false_positives": 53,
+            "recall": 0.9887786259541985,
+            "precision": 0.9959249577118253
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1986,
+              "true_positives": 1986,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3717,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1745,
+              "true_positives": 1745,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3958,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1890,
+              "false_negatives": 53,
+              "false_positives": 0,
+              "true_negatives": 3760,
+              "recall": 0.9727225939269172,
+              "precision": 1.0,
+              "fnr": 0.027277406073082863,
+              "fpr": 0.0,
+              "risk_contribution": 0.001161669296861301
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1797,
+              "true_positives": 1797,
+              "false_negatives": 0,
+              "false_positives": 34,
+              "true_negatives": 3872,
+              "recall": 1.0,
+              "precision": 0.9814309120699072,
+              "fnr": 0.0,
+              "fpr": 0.008704557091653867,
+              "risk_contribution": 0.0
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2700,
+              "true_positives": 2653,
+              "false_negatives": 47,
+              "false_positives": 4,
+              "true_negatives": 2999,
+              "recall": 0.9825925925925926,
+              "precision": 0.9984945427173504,
+              "fnr": 0.017407407407407406,
+              "fpr": 0.001332001332001332,
+              "risk_contribution": 0.0010301595651411538
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 22,
+              "true_positives": 18,
+              "false_negatives": 4,
+              "false_positives": 0,
+              "true_negatives": 5681,
+              "recall": 0.8181818181818182,
+              "precision": 1.0,
+              "fnr": 0.18181818181818182,
+              "fpr": 0.0,
+              "risk_contribution": 8.76731544800982e-05
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2778,
+              "true_positives": 2735,
+              "false_negatives": 43,
+              "false_positives": 10,
+              "true_negatives": 2915,
+              "recall": 0.984521238300936,
+              "precision": 0.9963570127504554,
+              "fnr": 0.015478761699064075,
+              "fpr": 0.003418803418803419,
+              "risk_contribution": 0.0009424864106610556
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 129,
+              "true_positives": 129,
+              "false_negatives": 0,
+              "false_positives": 5,
+              "true_negatives": 5569,
+              "recall": 1.0,
+              "precision": 0.9626865671641791,
+              "fnr": 0.0,
+              "fpr": 0.000897021887334051,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.001161669296861301,
+            "3": 0.0,
+            "4": 0.0010301595651411538,
+            "5": 8.76731544800982e-05,
+            "6": 0.0009424864106610556,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0031343152726635106,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9479952481517168,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12957,
+              "false_negatives": 143,
+              "false_positives": 636,
+              "recall": 0.9890839694656488,
+              "precision": 0.9532112116530567
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.9976922273635864,
+                "support": 1986,
+                "true_positives": 1986,
+                "false_negatives": 0,
+                "false_positives": 0,
+                "true_negatives": 3717,
+                "recall": 1.0,
+                "precision": 1.0,
+                "fnr": 0.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9982207417488098,
+                "support": 1745,
+                "true_positives": 1743,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 3958,
+                "recall": 0.9988538681948425,
+                "precision": 1.0,
+                "fnr": 0.001146131805157593,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9323382377624512,
+                "support": 1943,
+                "true_positives": 1876,
+                "false_negatives": 67,
+                "false_positives": 0,
+                "true_negatives": 3760,
+                "recall": 0.9655172413793104,
+                "precision": 1.0,
+                "fnr": 0.034482758620689655,
+                "fpr": 0.0,
+                "risk_contribution": 0.0014685253375416448
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9947734475135803,
+                "support": 1797,
+                "true_positives": 1796,
+                "false_negatives": 1,
+                "false_positives": 23,
+                "true_negatives": 3883,
+                "recall": 0.9994435169727324,
+                "precision": 0.9873556899395272,
+                "fnr": 0.0005564830272676684,
+                "fpr": 0.005888376856118792,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.8674452900886536,
+                "support": 2700,
+                "true_positives": 2643,
+                "false_negatives": 57,
+                "false_positives": 3,
+                "true_negatives": 3000,
+                "recall": 0.9788888888888889,
+                "precision": 0.9988662131519275,
+                "fnr": 0.021111111111111112,
+                "fpr": 0.000999000999000999,
+                "risk_contribution": 0.0012493424513413992
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9923707246780396,
+                "support": 22,
+                "true_positives": 13,
+                "false_negatives": 9,
+                "false_positives": 0,
+                "true_negatives": 5681,
+                "recall": 0.5909090909090909,
+                "precision": 1.0,
+                "fnr": 0.4090909090909091,
+                "fpr": 0.0,
+                "risk_contribution": 0.00019726459758022093
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 4.095774386314588e-07,
+                "support": 2778,
+                "true_positives": 2777,
+                "false_negatives": 1,
+                "false_positives": 610,
+                "true_negatives": 2315,
+                "recall": 0.9996400287976962,
+                "precision": 0.8198996161795099,
+                "fnr": 0.0003599712023038157,
+                "fpr": 0.20854700854700856,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.9982481002807617,
+                "support": 129,
+                "true_positives": 123,
+                "false_negatives": 6,
+                "false_positives": 0,
+                "true_negatives": 5574,
+                "recall": 0.9534883720930233,
+                "precision": 1.0,
+                "fnr": 0.046511627906976744,
+                "fpr": 0.0,
+                "risk_contribution": 0.0001315097317201473
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0,
+              "1": 4.38365772400491e-05,
+              "2": 0.0014685253375416448,
+              "3": 2.191828862002455e-05,
+              "4": 0.0012493424513413992,
+              "5": 0.00019726459758022093,
+              "6": 2.191828862002455e-05,
+              "7": 0.0001315097317201473
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0027621887057172924,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 666.3225860143768
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "fixed_0.5": {
+          "empirical_risk": 0.001271260739961424,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9916506014062646,
+          "critical_defects": {
+            "total_positives": 13162,
+            "true_positives": 13104,
+            "false_negatives": 58,
+            "false_positives": 15,
+            "recall": 0.9955933748670415,
+            "precision": 0.9988566201692202
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1940,
+              "true_positives": 1940,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3763,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1771,
+              "true_positives": 1771,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3932,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1981,
+              "true_positives": 1970,
+              "false_negatives": 11,
+              "false_positives": 0,
+              "true_negatives": 3722,
+              "recall": 0.99444724886421,
+              "precision": 1.0,
+              "fnr": 0.005552751135790005,
+              "fpr": 0.0,
+              "risk_contribution": 0.00024110117482027004
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1773,
+              "true_positives": 1773,
+              "false_negatives": 0,
+              "false_positives": 10,
+              "true_negatives": 3920,
+              "recall": 1.0,
+              "precision": 0.9943914750420639,
+              "fnr": 0.0,
+              "fpr": 0.002544529262086514,
+              "risk_contribution": 0.0
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2715,
+              "true_positives": 2689,
+              "false_negatives": 26,
+              "false_positives": 0,
+              "true_negatives": 2988,
+              "recall": 0.9904235727440147,
+              "precision": 1.0,
+              "fnr": 0.009576427255985266,
+              "fpr": 0.0,
+              "risk_contribution": 0.0005698755041206382
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 25,
+              "true_positives": 23,
+              "false_negatives": 2,
+              "false_positives": 0,
+              "true_negatives": 5678,
+              "recall": 0.92,
+              "precision": 1.0,
+              "fnr": 0.08,
+              "fpr": 0.0,
+              "risk_contribution": 4.38365772400491e-05
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2822,
+              "true_positives": 2803,
+              "false_negatives": 19,
+              "false_positives": 2,
+              "true_negatives": 2879,
+              "recall": 0.9932671863926293,
+              "precision": 0.9992869875222816,
+              "fnr": 0.006732813607370659,
+              "fpr": 0.0006942034015966678,
+              "risk_contribution": 0.00041644748378046644
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 135,
+              "true_positives": 135,
+              "false_negatives": 0,
+              "false_positives": 3,
+              "true_negatives": 5565,
+              "recall": 1.0,
+              "precision": 0.9782608695652174,
+              "fnr": 0.0,
+              "fpr": 0.0005387931034482759,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.00024110117482027004,
+            "3": 0.0,
+            "4": 0.0005698755041206382,
+            "5": 4.38365772400491e-05,
+            "6": 0.00041644748378046644,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.002958968963703314,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9578970955051995,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13027,
+              "false_negatives": 135,
+              "false_positives": 5,
+              "recall": 0.989743200121562,
+              "precision": 0.9996163290362186
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.9997369647026062,
+                "support": 1940,
+                "true_positives": 1940,
+                "false_negatives": 0,
+                "false_positives": 0,
+                "true_negatives": 3763,
+                "recall": 1.0,
+                "precision": 1.0,
+                "fnr": 0.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9992334842681885,
+                "support": 1771,
+                "true_positives": 1771,
+                "false_negatives": 0,
+                "false_positives": 0,
+                "true_negatives": 3932,
+                "recall": 1.0,
+                "precision": 1.0,
+                "fnr": 0.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9638283848762512,
+                "support": 1981,
+                "true_positives": 1948,
+                "false_negatives": 33,
+                "false_positives": 0,
+                "true_negatives": 3722,
+                "recall": 0.98334174659263,
+                "precision": 1.0,
+                "fnr": 0.016658253407370014,
+                "fpr": 0.0,
+                "risk_contribution": 0.0007233035244608101
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9997220635414124,
+                "support": 1773,
+                "true_positives": 1771,
+                "false_negatives": 2,
+                "false_positives": 5,
+                "true_negatives": 3925,
+                "recall": 0.9988719684151156,
+                "precision": 0.9971846846846847,
+                "fnr": 0.0011280315848843769,
+                "fpr": 0.001272264631043257,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.9780601859092712,
+                "support": 2715,
+                "true_positives": 2678,
+                "false_negatives": 37,
+                "false_positives": 0,
+                "true_negatives": 2988,
+                "recall": 0.9863720073664825,
+                "precision": 1.0,
+                "fnr": 0.013627992633517496,
+                "fpr": 0.0,
+                "risk_contribution": 0.0008109766789409083
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9976836442947388,
+                "support": 25,
+                "true_positives": 15,
+                "false_negatives": 10,
+                "false_positives": 0,
+                "true_negatives": 5678,
+                "recall": 0.6,
+                "precision": 1.0,
+                "fnr": 0.4,
+                "fpr": 0.0,
+                "risk_contribution": 0.0002191828862002455
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.9795954823493958,
+                "support": 2822,
+                "true_positives": 2785,
+                "false_negatives": 37,
+                "false_positives": 0,
+                "true_negatives": 2881,
+                "recall": 0.986888731396173,
+                "precision": 1.0,
+                "fnr": 0.013111268603827072,
+                "fpr": 0.0,
+                "risk_contribution": 0.0008109766789409083
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.999275267124176,
+                "support": 135,
+                "true_positives": 119,
+                "false_negatives": 16,
+                "false_positives": 0,
+                "true_negatives": 5568,
+                "recall": 0.8814814814814815,
+                "precision": 1.0,
+                "fnr": 0.11851851851851852,
+                "fpr": 0.0,
+                "risk_contribution": 0.0003506926179203928
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.0007233035244608101,
+              "3": 4.38365772400491e-05,
+              "4": 0.0008109766789409083,
+              "5": 0.0002191828862002455,
+              "6": 0.0008109766789409083,
+              "7": 0.0003506926179203928
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0026745001753770608,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 69.32104420661926
+          }
+        }
+      },
+      {
+        "seed": 62,
+        "fixed_0.5": {
+          "empirical_risk": 0.0010520778537611783,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9949142582664373,
+          "critical_defects": {
+            "total_positives": 13209,
+            "true_positives": 13161,
+            "false_negatives": 48,
+            "false_positives": 10,
+            "recall": 0.9963661140131729,
+            "precision": 0.999240756206818
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1943,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3760,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1807,
+              "true_positives": 1806,
+              "false_negatives": 1,
+              "false_positives": 0,
+              "true_negatives": 3896,
+              "recall": 0.9994465965688988,
+              "precision": 1.0,
+              "fnr": 0.0005534034311012728,
+              "fpr": 0.0,
+              "risk_contribution": 2.191828862002455e-05
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1968,
+              "true_positives": 1958,
+              "false_negatives": 10,
+              "false_positives": 1,
+              "true_negatives": 3734,
+              "recall": 0.9949186991869918,
+              "precision": 0.9994895354772844,
+              "fnr": 0.00508130081300813,
+              "fpr": 0.0002677376171352075,
+              "risk_contribution": 0.0002191828862002455
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1793,
+              "true_positives": 1792,
+              "false_negatives": 1,
+              "false_positives": 5,
+              "true_negatives": 3905,
+              "recall": 0.9994422755158952,
+              "precision": 0.9972175848636616,
+              "fnr": 0.0005577244841048522,
+              "fpr": 0.0012787723785166241,
+              "risk_contribution": 2.191828862002455e-05
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2674,
+              "true_positives": 2659,
+              "false_negatives": 15,
+              "false_positives": 1,
+              "true_negatives": 3028,
+              "recall": 0.9943904263275991,
+              "precision": 0.999624060150376,
+              "fnr": 0.005609573672400898,
+              "fpr": 0.0003301419610432486,
+              "risk_contribution": 0.0003287743293003682
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 20,
+              "true_positives": 19,
+              "false_negatives": 1,
+              "false_positives": 0,
+              "true_negatives": 5683,
+              "recall": 0.95,
+              "precision": 1.0,
+              "fnr": 0.05,
+              "fpr": 0.0,
+              "risk_contribution": 2.191828862002455e-05
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2859,
+              "true_positives": 2839,
+              "false_negatives": 20,
+              "false_positives": 2,
+              "true_negatives": 2842,
+              "recall": 0.9930045470444211,
+              "precision": 0.9992960225272791,
+              "fnr": 0.006995452955578874,
+              "fpr": 0.0007032348804500703,
+              "risk_contribution": 0.000438365772400491
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 145,
+              "true_positives": 145,
+              "false_negatives": 0,
+              "false_positives": 1,
+              "true_negatives": 5557,
+              "recall": 1.0,
+              "precision": 0.9931506849315068,
+              "fnr": 0.0,
+              "fpr": 0.0001799208348326736,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 2.191828862002455e-05,
+            "2": 0.0002191828862002455,
+            "3": 2.191828862002455e-05,
+            "4": 0.0003287743293003682,
+            "5": 2.191828862002455e-05,
+            "6": 0.000438365772400491,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.003463089601963879,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9517895808310419,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13051,
+              "false_negatives": 158,
+              "false_positives": 4,
+              "recall": 0.9880384586266939,
+              "precision": 0.9996936039831482
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.9997369647026062,
+                "support": 1943,
+                "true_positives": 1941,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 3760,
+                "recall": 0.9989706639217705,
+                "precision": 1.0,
+                "fnr": 0.001029336078229542,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9995419979095459,
+                "support": 1807,
+                "true_positives": 1805,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 3896,
+                "recall": 0.9988931931377975,
+                "precision": 1.0,
+                "fnr": 0.0011068068622025456,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9641980528831482,
+                "support": 1968,
+                "true_positives": 1928,
+                "false_negatives": 40,
+                "false_positives": 1,
+                "true_negatives": 3734,
+                "recall": 0.9796747967479674,
+                "precision": 0.9994815966822188,
+                "fnr": 0.02032520325203252,
+                "fpr": 0.0002677376171352075,
+                "risk_contribution": 0.000876731544800982
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9998766183853149,
+                "support": 1793,
+                "true_positives": 1783,
+                "false_negatives": 10,
+                "false_positives": 3,
+                "true_negatives": 3907,
+                "recall": 0.9944227551589515,
+                "precision": 0.9983202687569989,
+                "fnr": 0.005577244841048522,
+                "fpr": 0.0007672634271099745,
+                "risk_contribution": 0.0002191828862002455
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.9925858378410339,
+                "support": 2674,
+                "true_positives": 2634,
+                "false_negatives": 40,
+                "false_positives": 0,
+                "true_negatives": 3029,
+                "recall": 0.9850411368735976,
+                "precision": 1.0,
+                "fnr": 0.014958863126402393,
+                "fpr": 0.0,
+                "risk_contribution": 0.000876731544800982
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9981600642204285,
+                "support": 20,
+                "true_positives": 10,
+                "false_negatives": 10,
+                "false_positives": 0,
+                "true_negatives": 5683,
+                "recall": 0.5,
+                "precision": 1.0,
+                "fnr": 0.5,
+                "fpr": 0.0,
+                "risk_contribution": 0.0002191828862002455
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.9950984120368958,
+                "support": 2859,
+                "true_positives": 2811,
+                "false_negatives": 48,
+                "false_positives": 0,
+                "true_negatives": 2844,
+                "recall": 0.9832109129066107,
+                "precision": 1.0,
+                "fnr": 0.016789087093389297,
+                "fpr": 0.0,
+                "risk_contribution": 0.0010520778537611783
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.9985501170158386,
+                "support": 145,
+                "true_positives": 139,
+                "false_negatives": 6,
+                "false_positives": 0,
+                "true_negatives": 5558,
+                "recall": 0.9586206896551724,
+                "precision": 1.0,
+                "fnr": 0.041379310344827586,
+                "fpr": 0.0,
+                "risk_contribution": 0.0001315097317201473
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 4.38365772400491e-05,
+              "1": 4.38365772400491e-05,
+              "2": 0.000876731544800982,
+              "3": 0.0002191828862002455,
+              "4": 0.000876731544800982,
+              "5": 0.0002191828862002455,
+              "6": 0.0010520778537611783,
+              "7": 0.0001315097317201473
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0028060329708874078,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 26.275152015718447
+          }
+        }
+      }
+    ],
+    "resnet18": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.0016877082237418903,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9963584521653546,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 13023,
+            "false_negatives": 77,
+            "false_positives": 40,
+            "recall": 0.9941221374045801,
+            "precision": 0.9969379162520094
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1986,
+              "true_positives": 1986,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3717,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1745,
+              "true_positives": 1745,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3958,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1912,
+              "false_negatives": 31,
+              "false_positives": 1,
+              "true_negatives": 3759,
+              "recall": 0.9840452907874421,
+              "precision": 0.9994772608468374,
+              "fnr": 0.0159547092125579,
+              "fpr": 0.00026595744680851064,
+              "risk_contribution": 0.000679466947220761
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1797,
+              "true_positives": 1797,
+              "false_negatives": 0,
+              "false_positives": 17,
+              "true_negatives": 3889,
+              "recall": 1.0,
+              "precision": 0.9906284454244763,
+              "fnr": 0.0,
+              "fpr": 0.004352278545826933,
+              "risk_contribution": 0.0
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2700,
+              "true_positives": 2672,
+              "false_negatives": 28,
+              "false_positives": 6,
+              "true_negatives": 2997,
+              "recall": 0.9896296296296296,
+              "precision": 0.9977595220313666,
+              "fnr": 0.01037037037037037,
+              "fpr": 0.001998001998001998,
+              "risk_contribution": 0.0006137120813606874
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 22,
+              "true_positives": 22,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 5681,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2778,
+              "true_positives": 2760,
+              "false_negatives": 18,
+              "false_positives": 15,
+              "true_negatives": 2910,
+              "recall": 0.9935205183585313,
+              "precision": 0.9945945945945946,
+              "fnr": 0.0064794816414686825,
+              "fpr": 0.005128205128205128,
+              "risk_contribution": 0.00039452919516044186
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 129,
+              "true_positives": 129,
+              "false_negatives": 0,
+              "false_positives": 1,
+              "true_negatives": 5573,
+              "recall": 1.0,
+              "precision": 0.9923076923076923,
+              "fnr": 0.0,
+              "fpr": 0.0001794043774668102,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.000679466947220761,
+            "3": 0.0,
+            "4": 0.0006137120813606874,
+            "5": 0.0,
+            "6": 0.00039452919516044186,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0035507627564439767,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9730479489221822,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12938,
+              "false_negatives": 162,
+              "false_positives": 19,
+              "recall": 0.9876335877862595,
+              "precision": 0.9985336111754264
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.9982064962387085,
+                "support": 1986,
+                "true_positives": 1984,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 3717,
+                "recall": 0.998992950654582,
+                "precision": 1.0,
+                "fnr": 0.0010070493454179255,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9996662139892578,
+                "support": 1745,
+                "true_positives": 1743,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 3958,
+                "recall": 0.9988538681948425,
+                "precision": 1.0,
+                "fnr": 0.001146131805157593,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9806416630744934,
+                "support": 1943,
+                "true_positives": 1885,
+                "false_negatives": 58,
+                "false_positives": 0,
+                "true_negatives": 3760,
+                "recall": 0.9701492537313433,
+                "precision": 1.0,
+                "fnr": 0.029850746268656716,
+                "fpr": 0.0,
+                "risk_contribution": 0.001271260739961424
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9763410687446594,
+                "support": 1797,
+                "true_positives": 1790,
+                "false_negatives": 7,
+                "false_positives": 13,
+                "true_negatives": 3893,
+                "recall": 0.9961046188091264,
+                "precision": 0.992789794786467,
+                "fnr": 0.0038953811908736783,
+                "fpr": 0.0033282130056323605,
+                "risk_contribution": 0.00015342802034017184
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.9781466126441956,
+                "support": 2700,
+                "true_positives": 2658,
+                "false_negatives": 42,
+                "false_positives": 1,
+                "true_negatives": 3002,
+                "recall": 0.9844444444444445,
+                "precision": 0.9996239187664535,
+                "fnr": 0.015555555555555555,
+                "fpr": 0.000333000333000333,
+                "risk_contribution": 0.000920568122041031
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9999370574951172,
+                "support": 22,
+                "true_positives": 16,
+                "false_negatives": 6,
+                "false_positives": 0,
+                "true_negatives": 5681,
+                "recall": 0.7272727272727273,
+                "precision": 1.0,
+                "fnr": 0.2727272727272727,
+                "fpr": 0.0,
+                "risk_contribution": 0.0001315097317201473
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.9784893989562988,
+                "support": 2778,
+                "true_positives": 2738,
+                "false_negatives": 40,
+                "false_positives": 5,
+                "true_negatives": 2920,
+                "recall": 0.9856011519078474,
+                "precision": 0.998177178271965,
+                "fnr": 0.014398848092152628,
+                "fpr": 0.0017094017094017094,
+                "risk_contribution": 0.000876731544800982
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.9994283318519592,
+                "support": 129,
+                "true_positives": 124,
+                "false_negatives": 5,
+                "false_positives": 0,
+                "true_negatives": 5574,
+                "recall": 0.9612403100775194,
+                "precision": 1.0,
+                "fnr": 0.03875968992248062,
+                "fpr": 0.0,
+                "risk_contribution": 0.00010959144310012274
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 4.38365772400491e-05,
+              "1": 4.38365772400491e-05,
+              "2": 0.001271260739961424,
+              "3": 0.00015342802034017184,
+              "4": 0.000920568122041031,
+              "5": 0.0001315097317201473,
+              "6": 0.000876731544800982,
+              "7": 0.00010959144310012274
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0028060329708874078,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 90.82026767730713
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "fixed_0.5": {
+          "empirical_risk": 0.000438365772400491,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9990061027949504,
+          "critical_defects": {
+            "total_positives": 13162,
+            "true_positives": 13142,
+            "false_negatives": 20,
+            "false_positives": 16,
+            "recall": 0.9984804740920833,
+            "precision": 0.9987840097279221
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1940,
+              "true_positives": 1940,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3763,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1771,
+              "true_positives": 1771,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3932,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1981,
+              "true_positives": 1972,
+              "false_negatives": 9,
+              "false_positives": 0,
+              "true_negatives": 3722,
+              "recall": 0.9954568399798082,
+              "precision": 1.0,
+              "fnr": 0.004543160020191822,
+              "fpr": 0.0,
+              "risk_contribution": 0.00019726459758022093
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1773,
+              "true_positives": 1772,
+              "false_negatives": 1,
+              "false_positives": 7,
+              "true_negatives": 3923,
+              "recall": 0.9994359842075579,
+              "precision": 0.9960652051714446,
+              "fnr": 0.0005640157924421884,
+              "fpr": 0.0017811704834605599,
+              "risk_contribution": 2.191828862002455e-05
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2715,
+              "true_positives": 2708,
+              "false_negatives": 7,
+              "false_positives": 1,
+              "true_negatives": 2987,
+              "recall": 0.9974217311233886,
+              "precision": 0.9996308600959763,
+              "fnr": 0.002578268876611418,
+              "fpr": 0.00033467202141900936,
+              "risk_contribution": 0.00015342802034017184
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 25,
+              "true_positives": 25,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 5678,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2822,
+              "true_positives": 2819,
+              "false_negatives": 3,
+              "false_positives": 8,
+              "true_negatives": 2873,
+              "recall": 0.9989369241672572,
+              "precision": 0.9971701450300672,
+              "fnr": 0.0010630758327427356,
+              "fpr": 0.0027768136063866713,
+              "risk_contribution": 6.575486586007364e-05
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 135,
+              "true_positives": 135,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 5568,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.00019726459758022093,
+            "3": 2.191828862002455e-05,
+            "4": 0.00015342802034017184,
+            "5": 0.0,
+            "6": 6.575486586007364e-05,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0030028055409433633,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9816618375221217,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13025,
+              "false_negatives": 137,
+              "false_positives": 5,
+              "recall": 0.9895912475307704,
+              "precision": 0.9996162701458173
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.9995785355567932,
+                "support": 1940,
+                "true_positives": 1936,
+                "false_negatives": 4,
+                "false_positives": 0,
+                "true_negatives": 3763,
+                "recall": 0.9979381443298969,
+                "precision": 1.0,
+                "fnr": 0.002061855670103093,
+                "fpr": 0.0,
+                "risk_contribution": 8.76731544800982e-05
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9998651742935181,
+                "support": 1771,
+                "true_positives": 1770,
+                "false_negatives": 1,
+                "false_positives": 0,
+                "true_negatives": 3932,
+                "recall": 0.9994353472614342,
+                "precision": 1.0,
+                "fnr": 0.000564652738565782,
+                "fpr": 0.0,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9992915391921997,
+                "support": 1981,
+                "true_positives": 1960,
+                "false_negatives": 21,
+                "false_positives": 0,
+                "true_negatives": 3722,
+                "recall": 0.9893992932862191,
+                "precision": 1.0,
+                "fnr": 0.01060070671378092,
+                "fpr": 0.0,
+                "risk_contribution": 0.0004602840610205155
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9990406632423401,
+                "support": 1773,
+                "true_positives": 1741,
+                "false_negatives": 32,
+                "false_positives": 4,
+                "true_negatives": 3926,
+                "recall": 0.9819514946418499,
+                "precision": 0.9977077363896848,
+                "fnr": 0.01804850535815003,
+                "fpr": 0.0010178117048346056,
+                "risk_contribution": 0.0007013852358407856
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.9987022876739502,
+                "support": 2715,
+                "true_positives": 2684,
+                "false_negatives": 31,
+                "false_positives": 0,
+                "true_negatives": 2988,
+                "recall": 0.9885819521178637,
+                "precision": 1.0,
+                "fnr": 0.01141804788213628,
+                "fpr": 0.0,
+                "risk_contribution": 0.000679466947220761
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9999243021011353,
+                "support": 25,
+                "true_positives": 21,
+                "false_negatives": 4,
+                "false_positives": 0,
+                "true_negatives": 5678,
+                "recall": 0.84,
+                "precision": 1.0,
+                "fnr": 0.16,
+                "fpr": 0.0,
+                "risk_contribution": 8.76731544800982e-05
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.9990392923355103,
+                "support": 2822,
+                "true_positives": 2786,
+                "false_negatives": 36,
+                "false_positives": 1,
+                "true_negatives": 2880,
+                "recall": 0.9872430900070872,
+                "precision": 0.9996411912450663,
+                "fnr": 0.012756909992912827,
+                "fpr": 0.0003471017007983339,
+                "risk_contribution": 0.0007890583903208837
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.9998857975006104,
+                "support": 135,
+                "true_positives": 127,
+                "false_negatives": 8,
+                "false_positives": 0,
+                "true_negatives": 5568,
+                "recall": 0.9407407407407408,
+                "precision": 1.0,
+                "fnr": 0.05925925925925926,
+                "fpr": 0.0,
+                "risk_contribution": 0.0001753463089601964
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 8.76731544800982e-05,
+              "1": 2.191828862002455e-05,
+              "2": 0.0004602840610205155,
+              "3": 0.0007013852358407856,
+              "4": 0.000679466947220761,
+              "5": 8.76731544800982e-05,
+              "6": 0.0007890583903208837,
+              "7": 0.0001753463089601964
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.002630655910206945,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 2.1748684883279736
+          }
+        }
+      },
+      {
+        "seed": 62,
+        "fixed_0.5": {
+          "empirical_risk": 0.00037261090654041733,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9993827700926803,
+          "critical_defects": {
+            "total_positives": 13209,
+            "true_positives": 13192,
+            "false_negatives": 17,
+            "false_positives": 7,
+            "recall": 0.9987129987129987,
+            "precision": 0.9994696567921812
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1943,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3760,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1807,
+              "true_positives": 1807,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 3896,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1968,
+              "true_positives": 1964,
+              "false_negatives": 4,
+              "false_positives": 0,
+              "true_negatives": 3735,
+              "recall": 0.9979674796747967,
+              "precision": 1.0,
+              "fnr": 0.0020325203252032522,
+              "fpr": 0.0,
+              "risk_contribution": 8.76731544800982e-05
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1793,
+              "true_positives": 1793,
+              "false_negatives": 0,
+              "false_positives": 3,
+              "true_negatives": 3907,
+              "recall": 1.0,
+              "precision": 0.9983296213808464,
+              "fnr": 0.0,
+              "fpr": 0.0007672634271099745,
+              "risk_contribution": 0.0
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2674,
+              "true_positives": 2666,
+              "false_negatives": 8,
+              "false_positives": 1,
+              "true_negatives": 3028,
+              "recall": 0.9970082273747195,
+              "precision": 0.9996250468691413,
+              "fnr": 0.0029917726252804786,
+              "fpr": 0.0003301419610432486,
+              "risk_contribution": 0.0001753463089601964
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 20,
+              "true_positives": 20,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 5683,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2859,
+              "true_positives": 2854,
+              "false_negatives": 5,
+              "false_positives": 3,
+              "true_negatives": 2841,
+              "recall": 0.9982511367611053,
+              "precision": 0.9989499474973749,
+              "fnr": 0.0017488632388947185,
+              "fpr": 0.0010548523206751054,
+              "risk_contribution": 0.00010959144310012274
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 145,
+              "true_positives": 145,
+              "false_negatives": 0,
+              "false_positives": 0,
+              "true_negatives": 5558,
+              "recall": 1.0,
+              "precision": 1.0,
+              "fnr": 0.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 8.76731544800982e-05,
+            "3": 0.0,
+            "4": 0.0001753463089601964,
+            "5": 0.0,
+            "6": 0.00010959144310012274,
+            "7": 0.0
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0040329651060845165,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9821479689267817,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13025,
+              "false_negatives": 184,
+              "false_positives": 3,
+              "recall": 0.9860701037171625,
+              "precision": 0.9997697267424009
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.99983811378479,
+                "support": 1943,
+                "true_positives": 1937,
+                "false_negatives": 6,
+                "false_positives": 0,
+                "true_negatives": 3760,
+                "recall": 0.9969119917653114,
+                "precision": 1.0,
+                "fnr": 0.003088008234688626,
+                "fpr": 0.0,
+                "risk_contribution": 0.0001315097317201473
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.9999862909317017,
+                "support": 1807,
+                "true_positives": 1789,
+                "false_negatives": 18,
+                "false_positives": 0,
+                "true_negatives": 3896,
+                "recall": 0.9900387382401771,
+                "precision": 1.0,
+                "fnr": 0.00996126175982291,
+                "fpr": 0.0,
+                "risk_contribution": 0.00039452919516044186
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.9992634654045105,
+                "support": 1968,
+                "true_positives": 1941,
+                "false_negatives": 27,
+                "false_positives": 0,
+                "true_negatives": 3735,
+                "recall": 0.9862804878048781,
+                "precision": 1.0,
+                "fnr": 0.013719512195121951,
+                "fpr": 0.0,
+                "risk_contribution": 0.0005917937927406628
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.9993075132369995,
+                "support": 1793,
+                "true_positives": 1753,
+                "false_negatives": 40,
+                "false_positives": 3,
+                "true_negatives": 3907,
+                "recall": 0.9776910206358059,
+                "precision": 0.9982915717539863,
+                "fnr": 0.022308979364194088,
+                "fpr": 0.0007672634271099745,
+                "risk_contribution": 0.000876731544800982
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.9991602897644043,
+                "support": 2674,
+                "true_positives": 2648,
+                "false_negatives": 26,
+                "false_positives": 0,
+                "true_negatives": 3029,
+                "recall": 0.9902767389678384,
+                "precision": 1.0,
+                "fnr": 0.009723261032161555,
+                "fpr": 0.0,
+                "risk_contribution": 0.0005698755041206382
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9999679327011108,
+                "support": 20,
+                "true_positives": 18,
+                "false_negatives": 2,
+                "false_positives": 0,
+                "true_negatives": 5683,
+                "recall": 0.9,
+                "precision": 1.0,
+                "fnr": 0.1,
+                "fpr": 0.0,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.9995711445808411,
+                "support": 2859,
+                "true_positives": 2808,
+                "false_negatives": 51,
+                "false_positives": 0,
+                "true_negatives": 2844,
+                "recall": 0.9821615949632738,
+                "precision": 1.0,
+                "fnr": 0.017838405036726127,
+                "fpr": 0.0,
+                "risk_contribution": 0.001117832719621252
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.9999556541442871,
+                "support": 145,
+                "true_positives": 131,
+                "false_negatives": 14,
+                "false_positives": 0,
+                "true_negatives": 5558,
+                "recall": 0.903448275862069,
+                "precision": 1.0,
+                "fnr": 0.09655172413793103,
+                "fpr": 0.0,
+                "risk_contribution": 0.0003068560406803437
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0001315097317201473,
+              "1": 0.00039452919516044186,
+              "2": 0.0005917937927406628,
+              "3": 0.000876731544800982,
+              "4": 0.0005698755041206382,
+              "5": 4.38365772400491e-05,
+              "6": 0.001117832719621252,
+              "7": 0.0003068560406803437
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.002586811645036829,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 1.3438289165496826
+          }
+        }
+      }
+    ],
+    "convnext_tiny": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.22624057513589338,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.08188892819243014,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 2778,
+            "false_negatives": 10322,
+            "false_positives": 2925,
+            "recall": 0.21206106870229008,
+            "precision": 0.48711204629142557
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1986,
+              "true_positives": 0,
+              "false_negatives": 1986,
+              "false_positives": 0,
+              "true_negatives": 3717,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.04352972119936875
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1745,
+              "true_positives": 0,
+              "false_negatives": 1745,
+              "false_positives": 0,
+              "true_negatives": 3958,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.03824741364194284
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 0,
+              "false_negatives": 1943,
+              "false_positives": 0,
+              "true_negatives": 3760,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0425872347887077
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1797,
+              "true_positives": 0,
+              "false_negatives": 1797,
+              "false_positives": 0,
+              "true_negatives": 3906,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.03938716465018411
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2700,
+              "true_positives": 0,
+              "false_negatives": 2700,
+              "false_positives": 0,
+              "true_negatives": 3003,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.05917937927406628
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 22,
+              "true_positives": 0,
+              "false_negatives": 22,
+              "false_positives": 0,
+              "true_negatives": 5681,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0004822023496405401
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2778,
+              "true_positives": 2778,
+              "false_negatives": 0,
+              "false_positives": 2925,
+              "true_negatives": 0,
+              "recall": 1.0,
+              "precision": 0.48711204629142557,
+              "fnr": 0.0,
+              "fpr": 1.0,
+              "risk_contribution": 0.0
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 129,
+              "true_positives": 0,
+              "false_negatives": 129,
+              "false_positives": 0,
+              "true_negatives": 5574,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0028274592319831667
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.04352972119936875,
+            "1": 0.03824741364194284,
+            "2": 0.0425872347887077,
+            "3": 0.03938716465018411,
+            "4": 0.05917937927406628,
+            "5": 0.0004822023496405401,
+            "6": 0.0,
+            "7": 0.0028274592319831667
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0008548132561809574,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.4390165289647778,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13061,
+              "false_negatives": 39,
+              "false_positives": 21597,
+              "recall": 0.9970229007633588,
+              "precision": 0.37685382884182583
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.36354395747184753,
+                "support": 1986,
+                "true_positives": 1986,
+                "false_negatives": 0,
+                "false_positives": 3503,
+                "true_negatives": 214,
+                "recall": 1.0,
+                "precision": 0.36181453816724357,
+                "fnr": 0.0,
+                "fpr": 0.9424266881894,
+                "risk_contribution": 0.0
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.3246319591999054,
+                "support": 1745,
+                "true_positives": 1743,
+                "false_negatives": 2,
+                "false_positives": 3159,
+                "true_negatives": 799,
+                "recall": 0.9988538681948425,
+                "precision": 0.35556915544675644,
+                "fnr": 0.001146131805157593,
+                "fpr": 0.7981303688731682,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.3602015972137451,
+                "support": 1943,
+                "true_positives": 1943,
+                "false_negatives": 0,
+                "false_positives": 3615,
+                "true_negatives": 145,
+                "recall": 1.0,
+                "precision": 0.34958618207988484,
+                "fnr": 0.0,
+                "fpr": 0.961436170212766,
+                "risk_contribution": 0.0
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.3231976330280304,
+                "support": 1797,
+                "true_positives": 1794,
+                "false_negatives": 3,
+                "false_positives": 3067,
+                "true_negatives": 839,
+                "recall": 0.998330550918197,
+                "precision": 0.369059864225468,
+                "fnr": 0.001669449081803005,
+                "fpr": 0.7852022529441884,
+                "risk_contribution": 6.575486586007364e-05
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.4922362267971039,
+                "support": 2700,
+                "true_positives": 2699,
+                "false_negatives": 1,
+                "false_positives": 2862,
+                "true_negatives": 141,
+                "recall": 0.9996296296296296,
+                "precision": 0.4853443625247258,
+                "fnr": 0.00037037037037037035,
+                "fpr": 0.9530469530469531,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.004346060566604137,
+                "support": 22,
+                "true_positives": 0,
+                "false_negatives": 22,
+                "false_positives": 0,
+                "true_negatives": 5681,
+                "recall": 0.0,
+                "precision": 0.0,
+                "fnr": 1.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0004822023496405401
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.5559560656547546,
+                "support": 2778,
+                "true_positives": 2775,
+                "false_negatives": 3,
+                "false_positives": 2877,
+                "true_negatives": 48,
+                "recall": 0.9989200863930886,
+                "precision": 0.49097664543524416,
+                "fnr": 0.0010799136069114472,
+                "fpr": 0.9835897435897436,
+                "risk_contribution": 6.575486586007364e-05
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.019149402156472206,
+                "support": 129,
+                "true_positives": 121,
+                "false_negatives": 8,
+                "false_positives": 2514,
+                "true_negatives": 3060,
+                "recall": 0.937984496124031,
+                "precision": 0.045920303605313094,
+                "fnr": 0.06201550387596899,
+                "fpr": 0.4510226049515608,
+                "risk_contribution": 0.0001753463089601964
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0,
+              "1": 4.38365772400491e-05,
+              "2": 0.0,
+              "3": 6.575486586007364e-05,
+              "4": 2.191828862002455e-05,
+              "5": 0.0004822023496405401,
+              "6": 6.575486586007364e-05,
+              "7": 0.0001753463089601964
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.000526131182041389,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 0.39538831090365534
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "fixed_0.5": {
+          "empirical_risk": 0.22663510433105383,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.08275659824046921,
+          "critical_defects": {
+            "total_positives": 13162,
+            "true_positives": 2822,
+            "false_negatives": 10340,
+            "false_positives": 2881,
+            "recall": 0.2144051056070506,
+            "precision": 0.4948272838856742
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1940,
+              "true_positives": 0,
+              "false_negatives": 1940,
+              "false_positives": 0,
+              "true_negatives": 3763,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.042521479922847626
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1771,
+              "true_positives": 0,
+              "false_negatives": 1771,
+              "false_positives": 0,
+              "true_negatives": 3932,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.03881728914606348
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1981,
+              "true_positives": 0,
+              "false_negatives": 1981,
+              "false_positives": 0,
+              "true_negatives": 3722,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.04342012975626863
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1773,
+              "true_positives": 0,
+              "false_negatives": 1773,
+              "false_positives": 0,
+              "true_negatives": 3930,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.038861125723303525
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2715,
+              "true_positives": 0,
+              "false_negatives": 2715,
+              "false_positives": 0,
+              "true_negatives": 2988,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.05950815360336665
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 25,
+              "true_positives": 0,
+              "false_negatives": 25,
+              "false_positives": 0,
+              "true_negatives": 5678,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0005479572155006137
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2822,
+              "true_positives": 2822,
+              "false_negatives": 0,
+              "false_positives": 2881,
+              "true_negatives": 0,
+              "recall": 1.0,
+              "precision": 0.4948272838856742,
+              "fnr": 0.0,
+              "fpr": 1.0,
+              "risk_contribution": 0.0
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 135,
+              "true_positives": 0,
+              "false_negatives": 135,
+              "false_positives": 0,
+              "true_negatives": 5568,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.002958968963703314
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.042521479922847626,
+            "1": 0.03881728914606348,
+            "2": 0.04342012975626863,
+            "3": 0.038861125723303525,
+            "4": 0.05950815360336665,
+            "5": 0.0005479572155006137,
+            "6": 0.0,
+            "7": 0.002958968963703314
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0007013852358407856,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.4306055460218527,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13130,
+              "false_negatives": 32,
+              "false_positives": 24442,
+              "recall": 0.9975687585473332,
+              "precision": 0.34946236559139787
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.36354392766952515,
+                "support": 1940,
+                "true_positives": 1938,
+                "false_negatives": 2,
+                "false_positives": 3551,
+                "true_negatives": 212,
+                "recall": 0.9989690721649485,
+                "precision": 0.3530697759154673,
+                "fnr": 0.0010309278350515464,
+                "fpr": 0.9436619718309859,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.3246302902698517,
+                "support": 1771,
+                "true_positives": 1771,
+                "false_negatives": 0,
+                "false_positives": 3736,
+                "true_negatives": 196,
+                "recall": 1.0,
+                "precision": 0.3215907027419648,
+                "fnr": 0.0,
+                "fpr": 0.9501525940996948,
+                "risk_contribution": 0.0
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.36020153760910034,
+                "support": 1981,
+                "true_positives": 1980,
+                "false_negatives": 1,
+                "false_positives": 3572,
+                "true_negatives": 150,
+                "recall": 0.9994952044422009,
+                "precision": 0.35662824207492794,
+                "fnr": 0.0005047955577990914,
+                "fpr": 0.9596990865126276,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.32319769263267517,
+                "support": 1773,
+                "true_positives": 1771,
+                "false_negatives": 2,
+                "false_positives": 3055,
+                "true_negatives": 875,
+                "recall": 0.9988719684151156,
+                "precision": 0.36697057604641525,
+                "fnr": 0.0011280315848843769,
+                "fpr": 0.77735368956743,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.4922362267971039,
+                "support": 2715,
+                "true_positives": 2713,
+                "false_negatives": 2,
+                "false_positives": 2842,
+                "true_negatives": 146,
+                "recall": 0.9992633517495396,
+                "precision": 0.4883888388838884,
+                "fnr": 0.0007366482504604051,
+                "fpr": 0.9511378848728246,
+                "risk_contribution": 4.38365772400491e-05
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.004346075002104044,
+                "support": 25,
+                "true_positives": 0,
+                "false_negatives": 25,
+                "false_positives": 0,
+                "true_negatives": 5678,
+                "recall": 0.0,
+                "precision": 0.0,
+                "fnr": 1.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0005479572155006137
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.555955708026886,
+                "support": 2822,
+                "true_positives": 2822,
+                "false_negatives": 0,
+                "false_positives": 2842,
+                "true_negatives": 39,
+                "recall": 1.0,
+                "precision": 0.4982344632768362,
+                "fnr": 0.0,
+                "fpr": 0.986463033668865,
+                "risk_contribution": 0.0
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.019148031249642372,
+                "support": 135,
+                "true_positives": 135,
+                "false_negatives": 0,
+                "false_positives": 4844,
+                "true_negatives": 724,
+                "recall": 1.0,
+                "precision": 0.027113878288813016,
+                "fnr": 0.0,
+                "fpr": 0.8699712643678161,
+                "risk_contribution": 0.0
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 4.38365772400491e-05,
+              "1": 0.0,
+              "2": 2.191828862002455e-05,
+              "3": 4.38365772400491e-05,
+              "4": 4.38365772400491e-05,
+              "5": 0.0005479572155006137,
+              "6": 0.0,
+              "7": 0.0
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.000526131182041389,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 0.364772309660367
+          }
+        }
+      },
+      {
+        "seed": 62,
+        "fixed_0.5": {
+          "empirical_risk": 0.22685428721725406,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.08347932725998598,
+          "critical_defects": {
+            "total_positives": 13209,
+            "true_positives": 2859,
+            "false_negatives": 10350,
+            "false_positives": 2844,
+            "recall": 0.2164433340903929,
+            "precision": 0.5013150973172015
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 0,
+              "false_negatives": 1943,
+              "false_positives": 0,
+              "true_negatives": 3760,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0425872347887077
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1807,
+              "true_positives": 0,
+              "false_negatives": 1807,
+              "false_positives": 0,
+              "true_negatives": 3896,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.03960634753638436
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1968,
+              "true_positives": 0,
+              "false_negatives": 1968,
+              "false_positives": 0,
+              "true_negatives": 3735,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.04313519200420831
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1793,
+              "true_positives": 0,
+              "false_negatives": 1793,
+              "false_positives": 0,
+              "true_negatives": 3910,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.03929949149570402
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2674,
+              "true_positives": 0,
+              "false_negatives": 2674,
+              "false_positives": 0,
+              "true_negatives": 3029,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.05860950376994564
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 20,
+              "true_positives": 0,
+              "false_negatives": 20,
+              "false_positives": 0,
+              "true_negatives": 5683,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.000438365772400491
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2859,
+              "true_positives": 2859,
+              "false_negatives": 0,
+              "false_positives": 2844,
+              "true_negatives": 0,
+              "recall": 1.0,
+              "precision": 0.5013150973172015,
+              "fnr": 0.0,
+              "fpr": 1.0,
+              "risk_contribution": 0.0
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 145,
+              "true_positives": 0,
+              "false_negatives": 145,
+              "false_positives": 0,
+              "true_negatives": 5558,
+              "recall": 0.0,
+              "precision": 0.0,
+              "fnr": 1.0,
+              "fpr": 0.0,
+              "risk_contribution": 0.0031781518499035596
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0425872347887077,
+            "1": 0.03960634753638436,
+            "2": 0.04313519200420831,
+            "3": 0.03929949149570402,
+            "4": 0.05860950376994564,
+            "5": 0.000438365772400491,
+            "6": 0.0,
+            "7": 0.0031781518499035596
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0037041907767841487,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.4280233272961987,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13040,
+              "false_negatives": 169,
+              "false_positives": 19230,
+              "recall": 0.9872056930880461,
+              "precision": 0.4040904865199876
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.36354392766952515,
+                "support": 1943,
+                "true_positives": 1943,
+                "false_negatives": 0,
+                "false_positives": 3538,
+                "true_negatives": 222,
+                "recall": 1.0,
+                "precision": 0.3544973544973545,
+                "fnr": 0.0,
+                "fpr": 0.9409574468085107,
+                "risk_contribution": 0.0
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.324631929397583,
+                "support": 1807,
+                "true_positives": 1806,
+                "false_negatives": 1,
+                "false_positives": 3121,
+                "true_negatives": 775,
+                "recall": 0.9994465965688988,
+                "precision": 0.36655165415059876,
+                "fnr": 0.0005534034311012728,
+                "fpr": 0.8010780287474333,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.360201358795166,
+                "support": 1968,
+                "true_positives": 1968,
+                "false_negatives": 0,
+                "false_positives": 3583,
+                "true_negatives": 152,
+                "recall": 1.0,
+                "precision": 0.3545307151864529,
+                "fnr": 0.0,
+                "fpr": 0.9593038821954485,
+                "risk_contribution": 0.0
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.3231971859931946,
+                "support": 1793,
+                "true_positives": 1793,
+                "false_negatives": 0,
+                "false_positives": 3296,
+                "true_negatives": 614,
+                "recall": 1.0,
+                "precision": 0.35232855177834543,
+                "fnr": 0.0,
+                "fpr": 0.8429667519181586,
+                "risk_contribution": 0.0
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.49223628640174866,
+                "support": 2674,
+                "true_positives": 2671,
+                "false_negatives": 3,
+                "false_positives": 2880,
+                "true_negatives": 149,
+                "recall": 0.9988780852655198,
+                "precision": 0.48117456314177626,
+                "fnr": 0.0011219147344801795,
+                "fpr": 0.950808847804556,
+                "risk_contribution": 6.575486586007364e-05
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.004346052650362253,
+                "support": 20,
+                "true_positives": 0,
+                "false_negatives": 20,
+                "false_positives": 0,
+                "true_negatives": 5683,
+                "recall": 0.0,
+                "precision": 0.0,
+                "fnr": 1.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.000438365772400491
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.555955708026886,
+                "support": 2859,
+                "true_positives": 2859,
+                "false_negatives": 0,
+                "false_positives": 2812,
+                "true_negatives": 32,
+                "recall": 1.0,
+                "precision": 0.5041438899664962,
+                "fnr": 0.0,
+                "fpr": 0.9887482419127989,
+                "risk_contribution": 0.0
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.020154612138867378,
+                "support": 145,
+                "true_positives": 0,
+                "false_negatives": 145,
+                "false_positives": 0,
+                "true_negatives": 5558,
+                "recall": 0.0,
+                "precision": 0.0,
+                "fnr": 1.0,
+                "fpr": 0.0,
+                "risk_contribution": 0.0031781518499035596
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0,
+              "1": 2.191828862002455e-05,
+              "2": 0.0,
+              "3": 0.0,
+              "4": 6.575486586007364e-05,
+              "5": 0.000438365772400491,
+              "6": 0.0,
+              "7": 0.0031781518499035596
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0027183444405471766,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 0.02603952897092654
+          }
+        }
+      }
+    ],
+    "deit_s": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.016066105558477994,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.9144422743659202,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 12367,
+            "false_negatives": 733,
+            "false_positives": 1216,
+            "recall": 0.9440458015267176,
+            "precision": 0.910476330707502
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1986,
+              "true_positives": 1947,
+              "false_negatives": 39,
+              "false_positives": 99,
+              "true_negatives": 3618,
+              "recall": 0.9803625377643505,
+              "precision": 0.9516129032258065,
+              "fnr": 0.019637462235649546,
+              "fpr": 0.026634382566585957,
+              "risk_contribution": 0.0008548132561809574
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1745,
+              "true_positives": 1690,
+              "false_negatives": 55,
+              "false_positives": 29,
+              "true_negatives": 3929,
+              "recall": 0.9684813753581661,
+              "precision": 0.983129726585224,
+              "fnr": 0.03151862464183381,
+              "fpr": 0.007326932794340576,
+              "risk_contribution": 0.0012055058741013503
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1797,
+              "false_negatives": 146,
+              "false_positives": 57,
+              "true_negatives": 3703,
+              "recall": 0.9248584662892434,
+              "precision": 0.9692556634304207,
+              "fnr": 0.07514153371075656,
+              "fpr": 0.015159574468085106,
+              "risk_contribution": 0.0032000701385235843
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1797,
+              "true_positives": 1784,
+              "false_negatives": 13,
+              "false_positives": 95,
+              "true_negatives": 3811,
+              "recall": 0.9927657206455203,
+              "precision": 0.9494411921234699,
+              "fnr": 0.007234279354479688,
+              "fpr": 0.024321556579621095,
+              "risk_contribution": 0.0002849377520603191
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2700,
+              "true_positives": 2534,
+              "false_negatives": 166,
+              "false_positives": 186,
+              "true_negatives": 2817,
+              "recall": 0.9385185185185185,
+              "precision": 0.9316176470588236,
+              "fnr": 0.061481481481481484,
+              "fpr": 0.061938061938061936,
+              "risk_contribution": 0.003638435910924075
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 22,
+              "true_positives": 21,
+              "false_negatives": 1,
+              "false_positives": 11,
+              "true_negatives": 5670,
+              "recall": 0.9545454545454546,
+              "precision": 0.65625,
+              "fnr": 0.045454545454545456,
+              "fpr": 0.0019362788241506777,
+              "risk_contribution": 2.191828862002455e-05
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2778,
+              "true_positives": 2485,
+              "false_negatives": 293,
+              "false_positives": 739,
+              "true_negatives": 2186,
+              "recall": 0.894528437724982,
+              "precision": 0.7707816377171216,
+              "fnr": 0.105471562275018,
+              "fpr": 0.25264957264957266,
+              "risk_contribution": 0.006422058565667192
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 129,
+              "true_positives": 109,
+              "false_negatives": 20,
+              "false_positives": 0,
+              "true_negatives": 5574,
+              "recall": 0.8449612403100775,
+              "precision": 1.0,
+              "fnr": 0.15503875968992248,
+              "fpr": 0.0,
+              "risk_contribution": 0.000438365772400491
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.0008548132561809574,
+            "1": 0.0012055058741013503,
+            "2": 0.0032000701385235843,
+            "3": 0.0002849377520603191,
+            "4": 0.003638435910924075,
+            "5": 2.191828862002455e-05,
+            "6": 0.006422058565667192,
+            "7": 0.000438365772400491
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0042521479922847626,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.7991859650653772,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12906,
+              "false_negatives": 194,
+              "false_positives": 8201,
+              "recall": 0.9851908396946565,
+              "precision": 0.6114559150992561
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.6654390096664429,
+                "support": 1986,
+                "true_positives": 1915,
+                "false_negatives": 71,
+                "false_positives": 65,
+                "true_negatives": 3652,
+                "recall": 0.9642497482376636,
+                "precision": 0.9671717171717171,
+                "fnr": 0.03575025176233636,
+                "fpr": 0.017487220877051384,
+                "risk_contribution": 0.001556198492021743
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.38409969210624695,
+                "support": 1745,
+                "true_positives": 1704,
+                "false_negatives": 41,
+                "false_positives": 51,
+                "true_negatives": 3907,
+                "recall": 0.9765042979942693,
+                "precision": 0.9709401709401709,
+                "fnr": 0.02349570200573066,
+                "fpr": 0.012885295603840323,
+                "risk_contribution": 0.0008986498334210065
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.005547425709664822,
+                "support": 1943,
+                "true_positives": 1942,
+                "false_negatives": 1,
+                "false_positives": 3584,
+                "true_negatives": 176,
+                "recall": 0.9994853319608852,
+                "precision": 0.35142960550126673,
+                "fnr": 0.000514668039114771,
+                "fpr": 0.9531914893617022,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.628038227558136,
+                "support": 1797,
+                "true_positives": 1781,
+                "false_negatives": 16,
+                "false_positives": 90,
+                "true_negatives": 3816,
+                "recall": 0.9910962715637173,
+                "precision": 0.9518973810796365,
+                "fnr": 0.008903728436282694,
+                "fpr": 0.02304147465437788,
+                "risk_contribution": 0.0003506926179203928
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.017554491758346558,
+                "support": 2700,
+                "true_positives": 2696,
+                "false_negatives": 4,
+                "false_positives": 2459,
+                "true_negatives": 544,
+                "recall": 0.9985185185185185,
+                "precision": 0.5229873908826382,
+                "fnr": 0.0014814814814814814,
+                "fpr": 0.8188478188478189,
+                "risk_contribution": 8.76731544800982e-05
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.8897283673286438,
+                "support": 22,
+                "true_positives": 11,
+                "false_negatives": 11,
+                "false_positives": 0,
+                "true_negatives": 5681,
+                "recall": 0.5,
+                "precision": 1.0,
+                "fnr": 0.5,
+                "fpr": 0.0,
+                "risk_contribution": 0.00024110117482027004
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.11335177719593048,
+                "support": 2778,
+                "true_positives": 2757,
+                "false_negatives": 21,
+                "false_positives": 1952,
+                "true_negatives": 973,
+                "recall": 0.9924406047516199,
+                "precision": 0.5854746230622213,
+                "fnr": 0.00755939524838013,
+                "fpr": 0.6673504273504274,
+                "risk_contribution": 0.0004602840610205155
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.7708439826965332,
+                "support": 129,
+                "true_positives": 100,
+                "false_negatives": 29,
+                "false_positives": 0,
+                "true_negatives": 5574,
+                "recall": 0.7751937984496124,
+                "precision": 1.0,
+                "fnr": 0.2248062015503876,
+                "fpr": 0.0,
+                "risk_contribution": 0.000635630369980712
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.001556198492021743,
+              "1": 0.0008986498334210065,
+              "2": 2.191828862002455e-05,
+              "3": 0.0003506926179203928,
+              "4": 8.76731544800982e-05,
+              "5": 0.00024110117482027004,
+              "6": 0.0004602840610205155,
+              "7": 0.000635630369980712
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0027621887057172924,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 390.89964380265906
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "fixed_0.5": {
+          "empirical_risk": 0.014816763107136595,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.9250287334593964,
+          "critical_defects": {
+            "total_positives": 13162,
+            "true_positives": 12486,
+            "false_negatives": 676,
+            "false_positives": 1078,
+            "recall": 0.9486400243124146,
+            "precision": 0.9205249189029785
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1940,
+              "true_positives": 1921,
+              "false_negatives": 19,
+              "false_positives": 73,
+              "true_negatives": 3690,
+              "recall": 0.9902061855670103,
+              "precision": 0.9633901705115346,
+              "fnr": 0.00979381443298969,
+              "fpr": 0.019399415360085038,
+              "risk_contribution": 0.00041644748378046644
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1771,
+              "true_positives": 1728,
+              "false_negatives": 43,
+              "false_positives": 14,
+              "true_negatives": 3918,
+              "recall": 0.9757199322416714,
+              "precision": 0.9919632606199771,
+              "fnr": 0.024280067758328628,
+              "fpr": 0.003560528992878942,
+              "risk_contribution": 0.0009424864106610556
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1981,
+              "true_positives": 1830,
+              "false_negatives": 151,
+              "false_positives": 39,
+              "true_negatives": 3683,
+              "recall": 0.9237758707723372,
+              "precision": 0.9791332263242376,
+              "fnr": 0.07622412922766279,
+              "fpr": 0.01047823750671682,
+              "risk_contribution": 0.003309661581623707
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1773,
+              "true_positives": 1765,
+              "false_negatives": 8,
+              "false_positives": 99,
+              "true_negatives": 3831,
+              "recall": 0.9954878736604625,
+              "precision": 0.9468884120171673,
+              "fnr": 0.0045121263395375075,
+              "fpr": 0.025190839694656488,
+              "risk_contribution": 0.0001753463089601964
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2715,
+              "true_positives": 2553,
+              "false_negatives": 162,
+              "false_positives": 148,
+              "true_negatives": 2840,
+              "recall": 0.9403314917127071,
+              "precision": 0.9452054794520548,
+              "fnr": 0.05966850828729282,
+              "fpr": 0.049531459170013385,
+              "risk_contribution": 0.0035507627564439767
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 25,
+              "true_positives": 25,
+              "false_negatives": 0,
+              "false_positives": 12,
+              "true_negatives": 5666,
+              "recall": 1.0,
+              "precision": 0.6756756756756757,
+              "fnr": 0.0,
+              "fpr": 0.0021134202183867557,
+              "risk_contribution": 0.0
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2822,
+              "true_positives": 2546,
+              "false_negatives": 276,
+              "false_positives": 692,
+              "true_negatives": 2189,
+              "recall": 0.9021970233876683,
+              "precision": 0.7862878319950587,
+              "fnr": 0.09780297661233169,
+              "fpr": 0.24019437695244708,
+              "risk_contribution": 0.006049447659126775
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 135,
+              "true_positives": 118,
+              "false_negatives": 17,
+              "false_positives": 1,
+              "true_negatives": 5567,
+              "recall": 0.8740740740740741,
+              "precision": 0.9915966386554622,
+              "fnr": 0.1259259259259259,
+              "fpr": 0.00017959770114942528,
+              "risk_contribution": 0.00037261090654041733
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.00041644748378046644,
+            "1": 0.0009424864106610556,
+            "2": 0.003309661581623707,
+            "3": 0.0001753463089601964,
+            "4": 0.0035507627564439767,
+            "5": 0.0,
+            "6": 0.006049447659126775,
+            "7": 0.00037261090654041733
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0031781518499035596,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.7305439647414462,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13017,
+              "false_negatives": 145,
+              "false_positives": 8688,
+              "recall": 0.9889834371676037,
+              "precision": 0.5997235659986179
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.6289569735527039,
+                "support": 1940,
+                "true_positives": 1906,
+                "false_negatives": 34,
+                "false_positives": 43,
+                "true_negatives": 3720,
+                "recall": 0.9824742268041237,
+                "precision": 0.9779374037968189,
+                "fnr": 0.01752577319587629,
+                "fpr": 0.011427052883337762,
+                "risk_contribution": 0.0007452218130808347
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.27996817231178284,
+                "support": 1771,
+                "true_positives": 1751,
+                "false_negatives": 20,
+                "false_positives": 57,
+                "true_negatives": 3875,
+                "recall": 0.9887069452286844,
+                "precision": 0.9684734513274337,
+                "fnr": 0.01129305477131564,
+                "fpr": 0.01449643947100712,
+                "risk_contribution": 0.000438365772400491
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.006590589880943298,
+                "support": 1981,
+                "true_positives": 1980,
+                "false_negatives": 1,
+                "false_positives": 3445,
+                "true_negatives": 277,
+                "recall": 0.9994952044422009,
+                "precision": 0.3649769585253456,
+                "fnr": 0.0005047955577990914,
+                "fpr": 0.9255776464266523,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.7869787812232971,
+                "support": 1773,
+                "true_positives": 1742,
+                "false_negatives": 31,
+                "false_positives": 75,
+                "true_negatives": 3855,
+                "recall": 0.9825155104342922,
+                "precision": 0.9587231700605393,
+                "fnr": 0.01748448956570784,
+                "fpr": 0.019083969465648856,
+                "risk_contribution": 0.000679466947220761
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.009774396196007729,
+                "support": 2715,
+                "true_positives": 2715,
+                "false_negatives": 0,
+                "false_positives": 2639,
+                "true_negatives": 349,
+                "recall": 1.0,
+                "precision": 0.5070974971983564,
+                "fnr": 0.0,
+                "fpr": 0.8831994645247657,
+                "risk_contribution": 0.0
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.9619760513305664,
+                "support": 25,
+                "true_positives": 2,
+                "false_negatives": 23,
+                "false_positives": 0,
+                "true_negatives": 5678,
+                "recall": 0.08,
+                "precision": 1.0,
+                "fnr": 0.92,
+                "fpr": 0.0,
+                "risk_contribution": 0.0005041206382605646
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.022672612220048904,
+                "support": 2822,
+                "true_positives": 2819,
+                "false_negatives": 3,
+                "false_positives": 2429,
+                "true_negatives": 452,
+                "recall": 0.9989369241672572,
+                "precision": 0.5371570121951219,
+                "fnr": 0.0010630758327427356,
+                "fpr": 0.8431100312391531,
+                "risk_contribution": 6.575486586007364e-05
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.8443624973297119,
+                "support": 135,
+                "true_positives": 102,
+                "false_negatives": 33,
+                "false_positives": 0,
+                "true_negatives": 5568,
+                "recall": 0.7555555555555555,
+                "precision": 1.0,
+                "fnr": 0.24444444444444444,
+                "fpr": 0.0,
+                "risk_contribution": 0.0007233035244608101
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.0007452218130808347,
+              "1": 0.000438365772400491,
+              "2": 2.191828862002455e-05,
+              "3": 0.000679466947220761,
+              "4": 0.0,
+              "5": 0.0005041206382605646,
+              "6": 6.575486586007364e-05,
+              "7": 0.0007233035244608101
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0025429673798667133,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 430.8747758965238
+          }
+        }
+      },
+      {
+        "seed": 62,
+        "fixed_0.5": {
+          "empirical_risk": 0.014487988777836226,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.9289452791117425,
+          "critical_defects": {
+            "total_positives": 13209,
+            "true_positives": 12548,
+            "false_negatives": 661,
+            "false_positives": 1120,
+            "recall": 0.9499583617230676,
+            "precision": 0.9180567749487855
+          },
+          "per_class_metrics": {
+            "0": {
+              "name": "Center",
+              "threshold": 0.5,
+              "support": 1943,
+              "true_positives": 1914,
+              "false_negatives": 29,
+              "false_positives": 77,
+              "true_negatives": 3683,
+              "recall": 0.9850746268656716,
+              "precision": 0.9613259668508287,
+              "fnr": 0.014925373134328358,
+              "fpr": 0.020478723404255317,
+              "risk_contribution": 0.000635630369980712
+            },
+            "1": {
+              "name": "Donut",
+              "threshold": 0.5,
+              "support": 1807,
+              "true_positives": 1769,
+              "false_negatives": 38,
+              "false_positives": 26,
+              "true_negatives": 3870,
+              "recall": 0.9789706696181516,
+              "precision": 0.9855153203342618,
+              "fnr": 0.021029330381848368,
+              "fpr": 0.006673511293634497,
+              "risk_contribution": 0.0008328949675609329
+            },
+            "2": {
+              "name": "Edge-Loc",
+              "threshold": 0.5,
+              "support": 1968,
+              "true_positives": 1827,
+              "false_negatives": 141,
+              "false_positives": 54,
+              "true_negatives": 3681,
+              "recall": 0.9283536585365854,
+              "precision": 0.9712918660287081,
+              "fnr": 0.07164634146341463,
+              "fpr": 0.014457831325301205,
+              "risk_contribution": 0.0030904786954234612
+            },
+            "3": {
+              "name": "Edge-Ring",
+              "threshold": 0.5,
+              "support": 1793,
+              "true_positives": 1781,
+              "false_negatives": 12,
+              "false_positives": 91,
+              "true_negatives": 3819,
+              "recall": 0.9933073061907418,
+              "precision": 0.9513888888888888,
+              "fnr": 0.006692693809258227,
+              "fpr": 0.023273657289002558,
+              "risk_contribution": 0.0002630194634402946
+            },
+            "4": {
+              "name": "Loc",
+              "threshold": 0.5,
+              "support": 2674,
+              "true_positives": 2528,
+              "false_negatives": 146,
+              "false_positives": 148,
+              "true_negatives": 2881,
+              "recall": 0.9454001495886313,
+              "precision": 0.9446935724962631,
+              "fnr": 0.054599850411368736,
+              "fpr": 0.048861010234400794,
+              "risk_contribution": 0.0032000701385235843
+            },
+            "5": {
+              "name": "Near-full",
+              "threshold": 0.5,
+              "support": 20,
+              "true_positives": 20,
+              "false_negatives": 0,
+              "false_positives": 8,
+              "true_negatives": 5675,
+              "recall": 1.0,
+              "precision": 0.7142857142857143,
+              "fnr": 0.0,
+              "fpr": 0.0014077071969030442,
+              "risk_contribution": 0.0
+            },
+            "6": {
+              "name": "Scratch",
+              "threshold": 0.5,
+              "support": 2859,
+              "true_positives": 2580,
+              "false_negatives": 279,
+              "false_positives": 715,
+              "true_negatives": 2129,
+              "recall": 0.9024134312696747,
+              "precision": 0.7830045523520486,
+              "fnr": 0.09758656873032528,
+              "fpr": 0.25140646976090014,
+              "risk_contribution": 0.006115202524986849
+            },
+            "7": {
+              "name": "Random",
+              "threshold": 0.5,
+              "support": 145,
+              "true_positives": 129,
+              "false_negatives": 16,
+              "false_positives": 1,
+              "true_negatives": 5557,
+              "recall": 0.8896551724137931,
+              "precision": 0.9923076923076923,
+              "fnr": 0.1103448275862069,
+              "fpr": 0.0001799208348326736,
+              "risk_contribution": 0.0003506926179203928
+            }
+          },
+          "per_class_risk_contribution": {
+            "0": 0.000635630369980712,
+            "1": 0.0008328949675609329,
+            "2": 0.0030904786954234612,
+            "3": 0.0002630194634402946,
+            "4": 0.0032000701385235843,
+            "5": 0.0,
+            "6": 0.006115202524986849,
+            "7": 0.0003506926179203928
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0041863931264246885,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.7969575267731255,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13018,
+              "false_negatives": 191,
+              "false_positives": 8127,
+              "recall": 0.9855401620107502,
+              "precision": 0.6156538188697092
+            },
+            "per_class_metrics": {
+              "0": {
+                "name": "Center",
+                "threshold": 0.3939964473247528,
+                "support": 1943,
+                "true_positives": 1924,
+                "false_negatives": 19,
+                "false_positives": 101,
+                "true_negatives": 3659,
+                "recall": 0.9902213072568193,
+                "precision": 0.9501234567901234,
+                "fnr": 0.00977869274318065,
+                "fpr": 0.026861702127659575,
+                "risk_contribution": 0.00041644748378046644
+              },
+              "1": {
+                "name": "Donut",
+                "threshold": 0.7320663928985596,
+                "support": 1807,
+                "true_positives": 1727,
+                "false_negatives": 80,
+                "false_positives": 7,
+                "true_negatives": 3889,
+                "recall": 0.9557277255118982,
+                "precision": 0.9959630911188004,
+                "fnr": 0.04427227448810182,
+                "fpr": 0.0017967145790554414,
+                "risk_contribution": 0.001753463089601964
+              },
+              "2": {
+                "name": "Edge-Loc",
+                "threshold": 0.008410460315644741,
+                "support": 1968,
+                "true_positives": 1967,
+                "false_negatives": 1,
+                "false_positives": 3298,
+                "true_negatives": 437,
+                "recall": 0.9994918699186992,
+                "precision": 0.3735992402659069,
+                "fnr": 0.0005081300813008131,
+                "fpr": 0.8829986613119143,
+                "risk_contribution": 2.191828862002455e-05
+              },
+              "3": {
+                "name": "Edge-Ring",
+                "threshold": 0.7462688088417053,
+                "support": 1793,
+                "true_positives": 1766,
+                "false_negatives": 27,
+                "false_positives": 74,
+                "true_negatives": 3836,
+                "recall": 0.984941438929169,
+                "precision": 0.9597826086956521,
+                "fnr": 0.01505856107083101,
+                "fpr": 0.018925831202046037,
+                "risk_contribution": 0.0005917937927406628
+              },
+              "4": {
+                "name": "Loc",
+                "threshold": 0.010649355128407478,
+                "support": 2674,
+                "true_positives": 2674,
+                "false_negatives": 0,
+                "false_positives": 2664,
+                "true_negatives": 365,
+                "recall": 1.0,
+                "precision": 0.5009366804046459,
+                "fnr": 0.0,
+                "fpr": 0.8794981842192142,
+                "risk_contribution": 0.0
+              },
+              "5": {
+                "name": "Near-full",
+                "threshold": 0.915425717830658,
+                "support": 20,
+                "true_positives": 10,
+                "false_negatives": 10,
+                "false_positives": 0,
+                "true_negatives": 5683,
+                "recall": 0.5,
+                "precision": 1.0,
+                "fnr": 0.5,
+                "fpr": 0.0,
+                "risk_contribution": 0.0002191828862002455
+              },
+              "6": {
+                "name": "Scratch",
+                "threshold": 0.09127300977706909,
+                "support": 2859,
+                "true_positives": 2845,
+                "false_negatives": 14,
+                "false_positives": 1983,
+                "true_negatives": 861,
+                "recall": 0.9951031829310948,
+                "precision": 0.5892709196354599,
+                "fnr": 0.004896817068905212,
+                "fpr": 0.6972573839662447,
+                "risk_contribution": 0.0003068560406803437
+              },
+              "7": {
+                "name": "Random",
+                "threshold": 0.8762428164482117,
+                "support": 145,
+                "true_positives": 105,
+                "false_negatives": 40,
+                "false_positives": 0,
+                "true_negatives": 5558,
+                "recall": 0.7241379310344828,
+                "precision": 1.0,
+                "fnr": 0.27586206896551724,
+                "fpr": 0.0,
+                "risk_contribution": 0.000876731544800982
+              }
+            },
+            "per_class_risk_contribution": {
+              "0": 0.00041644748378046644,
+              "1": 0.001753463089601964,
+              "2": 2.191828862002455e-05,
+              "3": 0.0005917937927406628,
+              "4": 0.0,
+              "5": 0.0002191828862002455,
+              "6": 0.0003068560406803437,
+              "7": 0.000876731544800982
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0028060329708874078,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 400.09704097581414
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "simple_cnn": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.001848442340288737,
+          "std": 0.000975357002653051
+        },
+        "test_recall": {
+          "mean": 0.9935793716114709,
+          "std": 0.003409266841649495
+        },
+        "test_precision": {
+          "mean": 0.9980074446959545,
+          "std": 0.0014808677980935954
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0031854579461102345,
+          "std": 0.00020895946060662661
+        },
+        "test_recall": {
+          "mean": 0.9889552094046349,
+          "std": 0.0007018880518836348
+        },
+        "test_precision": {
+          "mean": 0.9841737148908077,
+          "std": 0.021893818730639756
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "resnet18": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0035288444678239516,
+          "std": 0.00042084636226298025
+        },
+        "test_recall": {
+          "mean": 0.9877649796780642,
+          "std": 0.001440500216580178
+        },
+        "test_precision": {
+          "mean": 0.9993065360212149,
+          "std": 0.0005501192868743058
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "convnext_tiny": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.22657665556140041,
+          "std": 0.00025393283062982535
+        },
+        "test_recall": {
+          "mean": 0.21430316946657788,
+          "std": 0.0017905037867393366
+        },
+        "test_precision": {
+          "mean": 0.49441814249810045,
+          "std": 0.005805584215016197
+        },
+        "risk_satisfied_rate": 0.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.001753463089601964,
+          "std": 0.0013807941969535124
+        },
+        "test_recall": {
+          "mean": 0.9939324507995794,
+          "std": 0.0047617533299080484
+        },
+        "test_precision": {
+          "mean": 0.3768022269844038,
+          "std": 0.022301866829347452
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "deit_s": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.015123619147816939,
+          "std": 0.000679820376085868
+        },
+        "test_recall": {
+          "mean": 0.9475480625207332,
+          "std": 0.00253428194100216
+        },
+        "test_precision": {
+          "mean": 0.9163526748530887,
+          "std": 0.004275628533341251
+        },
+        "risk_satisfied_rate": 0.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.00387223098953767,
+          "std": 0.0004915216608672091
+        },
+        "test_recall": {
+          "mean": 0.9865714796243369,
+          "std": 0.001711463489341194
+        },
+        "test_precision": {
+          "mean": 0.6089444333225277,
+          "std": 0.0067416068643589315
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    }
+  }
+}

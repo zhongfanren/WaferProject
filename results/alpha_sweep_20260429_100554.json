@@ -1,0 +1,1859 @@
+{
+  "timestamp": "2026-04-29 10:05:54",
+  "model_name": "resnet18",
+  "alphas": [
+    0.001,
+    0.0025,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "seed_results": [
+    {
+      "seed": 42,
+      "val_size": 2851,
+      "cal_size": 2851,
+      "test_size": 5703,
+      "alpha_results": [
+        {
+          "alpha": 0.001,
+          "fixed_0.5": {
+            "empirical_risk": 0.0016877082237418903,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9963584521653546,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13023,
+              "false_negatives": 77,
+              "false_positives": 40,
+              "recall": 0.9941221374045801,
+              "precision": 0.9969379162520094
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0017315448009819394,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9935296775853764,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13021,
+              "false_negatives": 79,
+              "false_positives": 36,
+              "recall": 0.9939694656488549,
+              "precision": 0.997242858236961
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0001315097317201473,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": true,
+              "macro_f1": 0.9020633881635431,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 13094,
+                "false_negatives": 6,
+                "false_positives": 5369,
+                "recall": 0.9995419847328244,
+                "precision": 0.7092021881601039
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0,
+              "finite_sample_correction": 0.000973696560860033,
+              "adjusted_alpha": 2.6303439139966993e-05,
+              "optimal_mu": 15853.092631101608,
+              "per_class_lambdas": {
+                "0": 0.9920825958251953,
+                "1": 0.9996662139892578,
+                "2": 7.297327897504147e-07,
+                "3": 0.02182294800877571,
+                "4": 2.9484441554927798e-08,
+                "5": 0.4094640016555786,
+                "6": 2.239003879367374e-05,
+                "7": 0.19039282202720642
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.000920568122041031,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": true,
+              "macro_f1": 0.8890658764019375,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 13058,
+                "false_negatives": 42,
+                "false_positives": 4930,
+                "recall": 0.996793893129771,
+                "precision": 0.7259283967089171
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0007015082427218519,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.001,
+              "optimal_mu": 1967.4514896091657,
+              "per_class_lambdas": {
+                "0": 0.9920825958251953,
+                "1": 0.9996662139892578,
+                "2": 7.297327897504147e-07,
+                "3": 0.9443073272705078,
+                "4": 2.9484441554927798e-08,
+                "5": 0.9999370574951172,
+                "6": 0.8082548379898071,
+                "7": 0.9994283318519592
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.0025,
+          "fixed_0.5": {
+            "empirical_risk": 0.0016877082237418903,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9963584521653546,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13023,
+              "false_negatives": 77,
+              "false_positives": 40,
+              "recall": 0.9941221374045801,
+              "precision": 0.9969379162520094
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0017315448009819394,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9935296775853764,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13021,
+              "false_negatives": 79,
+              "false_positives": 36,
+              "recall": 0.9939694656488549,
+              "precision": 0.997242858236961
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.000920568122041031,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": true,
+              "macro_f1": 0.8890658764019375,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 13058,
+                "false_negatives": 42,
+                "false_positives": 4930,
+                "recall": 0.996793893129771,
+                "precision": 0.7259283967089171
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0007015082427218519,
+              "finite_sample_correction": 0.001538393189004903,
+              "adjusted_alpha": 0.0009616068109950971,
+              "optimal_mu": 1967.4514896091657,
+              "per_class_lambdas": {
+                "0": 0.9920825958251953,
+                "1": 0.9996662139892578,
+                "2": 7.297327897504147e-07,
+                "3": 0.9443073272705078,
+                "4": 2.9484441554927798e-08,
+                "5": 0.9999370574951172,
+                "6": 0.8082548379898071,
+                "7": 0.9994283318519592
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.003353498158863756,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": false,
+              "macro_f1": 0.9732545314195453,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12947,
+                "false_negatives": 153,
+                "false_positives": 19,
+                "recall": 0.9883206106870229,
+                "precision": 0.9985346290297702
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.002455278849526482,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.0025,
+              "optimal_mu": 109.75513658530042,
+              "per_class_lambdas": {
+                "0": 0.9982064962387085,
+                "1": 0.9996662139892578,
+                "2": 0.9806416630744934,
+                "3": 0.9763410687446594,
+                "4": 0.9642897248268127,
+                "5": 0.9999370574951172,
+                "6": 0.9544287323951721,
+                "7": 0.9994283318519592
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.005,
+          "fixed_0.5": {
+            "empirical_risk": 0.0016877082237418903,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9963584521653546,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13023,
+              "false_negatives": 77,
+              "false_positives": 40,
+              "recall": 0.9941221374045801,
+              "precision": 0.9969379162520094
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0017315448009819394,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9935296775853764,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13021,
+              "false_negatives": 79,
+              "false_positives": 36,
+              "recall": 0.9939694656488549,
+              "precision": 0.997242858236961
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0035507627564439767,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": true,
+              "macro_f1": 0.9730479489221822,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12938,
+                "false_negatives": 162,
+                "false_positives": 19,
+                "recall": 0.9876335877862595,
+                "precision": 0.9985336111754264
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0028060329708874078,
+              "finite_sample_correction": 0.002172888465296858,
+              "adjusted_alpha": 0.002827111534703142,
+              "optimal_mu": 90.82026767730713,
+              "per_class_lambdas": {
+                "0": 0.9982064962387085,
+                "1": 0.9996662139892578,
+                "2": 0.9806416630744934,
+                "3": 0.9763410687446594,
+                "4": 0.9781466126441956,
+                "5": 0.9999370574951172,
+                "6": 0.9784893989562988,
+                "7": 0.9994283318519592
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.0052603892688058915,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": false,
+              "macro_f1": 0.9709792202387193,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12860,
+                "false_negatives": 240,
+                "false_positives": 12,
+                "recall": 0.981679389312977,
+                "precision": 0.9990677439403356
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.004822869168712733,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.005,
+              "optimal_mu": 8.62511134147644,
+              "per_class_lambdas": {
+                "0": 0.9990689158439636,
+                "1": 0.9996662139892578,
+                "2": 0.9990505576133728,
+                "3": 0.9979368448257446,
+                "4": 0.9952157735824585,
+                "5": 0.9999370574951172,
+                "6": 0.9981154203414917,
+                "7": 0.9998272061347961
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.01,
+          "fixed_0.5": {
+            "empirical_risk": 0.0016877082237418903,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9963584521653546,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13023,
+              "false_negatives": 77,
+              "false_positives": 40,
+              "recall": 0.9941221374045801,
+              "precision": 0.9969379162520094
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0017315448009819394,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9935296775853764,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13021,
+              "false_negatives": 79,
+              "false_positives": 36,
+              "recall": 0.9939694656488549,
+              "precision": 0.997242858236961
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.007715237594248641,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": true,
+              "macro_f1": 0.9677973196722546,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12748,
+                "false_negatives": 352,
+                "false_positives": 11,
+                "recall": 0.9731297709923664,
+                "precision": 0.9991378634689239
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.006927393896878288,
+              "finite_sample_correction": 0.0030651976875737397,
+              "adjusted_alpha": 0.0069348023124262605,
+              "optimal_mu": 1.2663395404815674,
+              "per_class_lambdas": {
+                "0": 0.9997146725654602,
+                "1": 0.9999393224716187,
+                "2": 0.9992110729217529,
+                "3": 0.9992826581001282,
+                "4": 0.9990383386611938,
+                "5": 0.9999370574951172,
+                "6": 0.9995526671409607,
+                "7": 0.9998272061347961
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.010893389444152201,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": false,
+              "macro_f1": 0.9420817395149341,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12603,
+                "false_negatives": 497,
+                "false_positives": 10,
+                "recall": 0.96206106870229,
+                "precision": 0.9992071672084357
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.009952648193616275,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.01,
+              "optimal_mu": 0.37249279022216797,
+              "per_class_lambdas": {
+                "0": 0.9999102354049683,
+                "1": 0.9999393224716187,
+                "2": 0.9997696280479431,
+                "3": 0.9996960163116455,
+                "4": 0.9996166229248047,
+                "5": 0.9999979734420776,
+                "6": 0.999735414981842,
+                "7": 0.9999746084213257
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.02,
+          "fixed_0.5": {
+            "empirical_risk": 0.0016877082237418903,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9963584521653546,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13023,
+              "false_negatives": 77,
+              "false_positives": 40,
+              "recall": 0.9941221374045801,
+              "precision": 0.9969379162520094
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0017315448009819394,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9935296775853764,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13021,
+              "false_negatives": 79,
+              "false_positives": 36,
+              "recall": 0.9939694656488549,
+              "precision": 0.997242858236961
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.01657022619673856,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": true,
+              "macro_f1": 0.927648875458422,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12344,
+                "false_negatives": 756,
+                "false_positives": 8,
+                "recall": 0.9422900763358779,
+                "precision": 0.9993523316062176
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.015608558400561207,
+              "finite_sample_correction": 0.00431289542215938,
+              "adjusted_alpha": 0.01568710457784062,
+              "optimal_mu": 0.05929349022093788,
+              "per_class_lambdas": {
+                "0": 0.9999493360519409,
+                "1": 0.9999879598617554,
+                "2": 0.9999450445175171,
+                "3": 0.9998761415481567,
+                "4": 0.9999076128005981,
+                "5": 0.9999979734420776,
+                "6": 0.9998376369476318,
+                "7": 0.9999904632568359
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.020340171839382783,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": false,
+              "macro_f1": 0.9164839314851823,
+              "critical_defects": {
+                "total_positives": 13100,
+                "true_positives": 12172,
+                "false_negatives": 928,
+                "false_positives": 8,
+                "recall": 0.9291603053435115,
+                "precision": 0.9993431855500821
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.019510698000701508,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.02,
+              "optimal_mu": 0.032627105712890625,
+              "per_class_lambdas": {
+                "0": 0.9999761581420898,
+                "1": 0.9999879598617554,
+                "2": 0.9999617338180542,
+                "3": 0.9998761415481567,
+                "4": 0.9999402761459351,
+                "5": 0.9999979734420776,
+                "6": 0.9999444484710693,
+                "7": 0.9999948740005493
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 52,
+      "val_size": 2851,
+      "cal_size": 2851,
+      "test_size": 5703,
+      "alpha_results": [
+        {
+          "alpha": 0.001,
+          "fixed_0.5": {
+            "empirical_risk": 0.000438365772400491,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9990061027949504,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13142,
+              "false_negatives": 20,
+              "false_positives": 16,
+              "recall": 0.9984804740920833,
+              "precision": 0.9987840097279221
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0008109766789409083,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9865278984967161,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13125,
+              "false_negatives": 37,
+              "false_positives": 11,
+              "recall": 0.9971888770703541,
+              "precision": 0.9991626065773447
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0002849377520603191,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": true,
+              "macro_f1": 0.9279244551325496,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 13149,
+                "false_negatives": 13,
+                "false_positives": 3558,
+                "recall": 0.9990123081598541,
+                "precision": 0.7870353743939666
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0,
+              "finite_sample_correction": 0.000973696560860033,
+              "adjusted_alpha": 2.6303439139966993e-05,
+              "optimal_mu": 20525.462432364948,
+              "per_class_lambdas": {
+                "0": 0.9982064962387085,
+                "1": 0.9997225403785706,
+                "2": 2.228740356713388e-07,
+                "3": 0.5830717086791992,
+                "4": 2.283080539200455e-05,
+                "5": 0.9856705069541931,
+                "6": 2.3527632947661914e-05,
+                "7": 0.9998857975006104
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.0014685253375416448,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": false,
+              "macro_f1": 0.983637095625315,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 13095,
+                "false_negatives": 67,
+                "false_positives": 6,
+                "recall": 0.994909588208479,
+                "precision": 0.9995420196931531
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0009645738337425465,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.001,
+              "optimal_mu": 187.2795867919922,
+              "per_class_lambdas": {
+                "0": 0.9982064962387085,
+                "1": 0.9997225403785706,
+                "2": 0.9926633834838867,
+                "3": 0.9924393892288208,
+                "4": 0.9916794896125793,
+                "5": 0.9999243021011353,
+                "6": 0.9875723123550415,
+                "7": 0.9998857975006104
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.0025,
+          "fixed_0.5": {
+            "empirical_risk": 0.000438365772400491,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9990061027949504,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13142,
+              "false_negatives": 20,
+              "false_positives": 16,
+              "recall": 0.9984804740920833,
+              "precision": 0.9987840097279221
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0008109766789409083,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9865278984967161,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13125,
+              "false_negatives": 37,
+              "false_positives": 11,
+              "recall": 0.9971888770703541,
+              "precision": 0.9991626065773447
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0013808521830615465,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": true,
+              "macro_f1": 0.9945066608427063,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 13099,
+                "false_negatives": 63,
+                "false_positives": 6,
+                "recall": 0.9952134933900623,
+                "precision": 0.999542159481114
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0009207295685724307,
+              "finite_sample_correction": 0.001538393189004903,
+              "adjusted_alpha": 0.0009616068109950971,
+              "optimal_mu": 325.1005597114563,
+              "per_class_lambdas": {
+                "0": 0.9982064962387085,
+                "1": 0.9997225403785706,
+                "2": 0.9926633834838867,
+                "3": 0.9924393892288208,
+                "4": 0.9916794896125793,
+                "5": 0.9856705069541931,
+                "6": 0.9875723123550415,
+                "7": 0.9998857975006104
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.002761704366123093,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": false,
+              "macro_f1": 0.9820202935080911,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 13036,
+                "false_negatives": 126,
+                "false_positives": 6,
+                "recall": 0.9904269867801246,
+                "precision": 0.9995399478607575
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0024114345843563663,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.0025,
+              "optimal_mu": 2.4821070671243604,
+              "per_class_lambdas": {
+                "0": 0.9995785355567932,
+                "1": 0.9998651742935181,
+                "2": 0.9992915391921997,
+                "3": 0.9984965324401855,
+                "4": 0.9987022876739502,
+                "5": 0.9999243021011353,
+                "6": 0.9990392923355103,
+                "7": 0.9998857975006104
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.005,
+          "fixed_0.5": {
+            "empirical_risk": 0.000438365772400491,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9990061027949504,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13142,
+              "false_negatives": 20,
+              "false_positives": 16,
+              "recall": 0.9984804740920833,
+              "precision": 0.9987840097279221
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0008109766789409083,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9865278984967161,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13125,
+              "false_negatives": 37,
+              "false_positives": 11,
+              "recall": 0.9971888770703541,
+              "precision": 0.9991626065773447
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0030028055409433633,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": true,
+              "macro_f1": 0.9816618375221217,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 13025,
+                "false_negatives": 137,
+                "false_positives": 5,
+                "recall": 0.9895912475307704,
+                "precision": 0.9996162701458173
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.002630655910206945,
+              "finite_sample_correction": 0.002172888465296858,
+              "adjusted_alpha": 0.002827111534703142,
+              "optimal_mu": 2.1748684883279736,
+              "per_class_lambdas": {
+                "0": 0.9995785355567932,
+                "1": 0.9998651742935181,
+                "2": 0.9992915391921997,
+                "3": 0.9990406632423401,
+                "4": 0.9987022876739502,
+                "5": 0.9999243021011353,
+                "6": 0.9990392923355103,
+                "7": 0.9998857975006104
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.004756268630545327,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": true,
+              "macro_f1": 0.9759951111441101,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 12945,
+                "false_negatives": 217,
+                "false_positives": 5,
+                "recall": 0.9835131438991035,
+                "precision": 0.9996138996138996
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.004822869168712733,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.005,
+              "optimal_mu": 0.6364551385513835,
+              "per_class_lambdas": {
+                "0": 0.9999085664749146,
+                "1": 0.999962568283081,
+                "2": 0.99972003698349,
+                "3": 0.9993478655815125,
+                "4": 0.9995094537734985,
+                "5": 0.9999690055847168,
+                "6": 0.9995858073234558,
+                "7": 0.9999191761016846
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.01,
+          "fixed_0.5": {
+            "empirical_risk": 0.000438365772400491,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9990061027949504,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13142,
+              "false_negatives": 20,
+              "false_positives": 16,
+              "recall": 0.9984804740920833,
+              "precision": 0.9987840097279221
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0008109766789409083,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9865278984967161,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13125,
+              "false_negatives": 37,
+              "false_positives": 11,
+              "recall": 0.9971888770703541,
+              "precision": 0.9991626065773447
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.00679466947220761,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": true,
+              "macro_f1": 0.9716143146261157,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 12852,
+                "false_negatives": 310,
+                "false_positives": 4,
+                "recall": 0.9764473484272906,
+                "precision": 0.9996888612321095
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.006620484040687478,
+              "finite_sample_correction": 0.0030651976875737397,
+              "adjusted_alpha": 0.0069348023124262605,
+              "optimal_mu": 0.27628465805418045,
+              "per_class_lambdas": {
+                "0": 0.9999085664749146,
+                "1": 0.999962568283081,
+                "2": 0.9998600482940674,
+                "3": 0.9995751976966858,
+                "4": 0.999570906162262,
+                "5": 0.9999879598617554,
+                "6": 0.9998688697814941,
+                "7": 0.9999634027481079
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.009841311590391023,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": true,
+              "macro_f1": 0.952933838152108,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 12713,
+                "false_negatives": 449,
+                "false_positives": 4,
+                "recall": 0.9658866433672694,
+                "precision": 0.9996854604073288
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.009733426867765696,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.01,
+              "optimal_mu": 0.1230313777923584,
+              "per_class_lambdas": {
+                "0": 0.9999085664749146,
+                "1": 0.9999878406524658,
+                "2": 0.999934196472168,
+                "3": 0.9997740387916565,
+                "4": 0.9998552799224854,
+                "5": 0.9999974966049194,
+                "6": 0.9998688697814941,
+                "7": 0.9999738931655884
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.02,
+          "fixed_0.5": {
+            "empirical_risk": 0.000438365772400491,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9990061027949504,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13142,
+              "false_negatives": 20,
+              "false_positives": 16,
+              "recall": 0.9984804740920833,
+              "precision": 0.9987840097279221
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0008109766789409083,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9865278984967161,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13125,
+              "false_negatives": 37,
+              "false_positives": 11,
+              "recall": 0.9971888770703541,
+              "precision": 0.9991626065773447
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.016307206733298264,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": true,
+              "macro_f1": 0.931843289890994,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 12418,
+                "false_negatives": 744,
+                "false_positives": 2,
+                "recall": 0.9434736362254976,
+                "precision": 0.9998389694041868
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.015652402665731324,
+              "finite_sample_correction": 0.00431289542215938,
+              "adjusted_alpha": 0.01568710457784062,
+              "optimal_mu": 0.033170890856723645,
+              "per_class_lambdas": {
+                "0": 0.999962568283081,
+                "1": 0.9999878406524658,
+                "2": 0.9999686479568481,
+                "3": 0.9999219179153442,
+                "4": 0.9999314546585083,
+                "5": 0.9999990463256836,
+                "6": 0.9999191761016846,
+                "7": 0.999984860420227
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.020296335262142733,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": false,
+              "macro_f1": 0.923282114546903,
+              "critical_defects": {
+                "total_positives": 13162,
+                "true_positives": 12236,
+                "false_negatives": 926,
+                "false_positives": 2,
+                "recall": 0.9296459504634554,
+                "precision": 0.9998365746036935
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.01999298491757278,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.02,
+              "optimal_mu": 0.01873037551985135,
+              "per_class_lambdas": {
+                "0": 0.9999803304672241,
+                "1": 0.9999899864196777,
+                "2": 0.9999715089797974,
+                "3": 0.9999551773071289,
+                "4": 0.9999455213546753,
+                "5": 0.9999990463256836,
+                "6": 0.9999619722366333,
+                "7": 0.9999910593032837
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seed": 62,
+      "val_size": 2851,
+      "cal_size": 2851,
+      "test_size": 5703,
+      "alpha_results": [
+        {
+          "alpha": 0.001,
+          "fixed_0.5": {
+            "empirical_risk": 0.00037261090654041733,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9993827700926803,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13192,
+              "false_negatives": 17,
+              "false_positives": 7,
+              "recall": 0.9987129987129987,
+              "precision": 0.9994696567921812
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0004822023496405401,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9965854321172085,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13187,
+              "false_negatives": 22,
+              "false_positives": 14,
+              "recall": 0.9983344689227042,
+              "precision": 0.9989394742822514
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.000876731544800982,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": true,
+              "macro_f1": 0.931171146062415,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 13169,
+                "false_negatives": 40,
+                "false_positives": 3391,
+                "recall": 0.996971761677644,
+                "precision": 0.7952294685990338
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0,
+              "finite_sample_correction": 0.000973696560860033,
+              "adjusted_alpha": 2.6303439139966993e-05,
+              "optimal_mu": 10155.64887046814,
+              "per_class_lambdas": {
+                "0": 0.9994961023330688,
+                "1": 0.9999862909317017,
+                "2": 2.6477973733562976e-06,
+                "3": 0.9952078461647034,
+                "4": 3.8446049188678444e-07,
+                "5": 0.742483913898468,
+                "6": 0.4540330767631531,
+                "7": 0.9842037558555603
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.0018630545327020867,
+              "risk_budget_alpha": 0.001,
+              "risk_satisfied": false,
+              "macro_f1": 0.995727270513413,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 13124,
+                "false_negatives": 85,
+                "false_positives": 4,
+                "recall": 0.9935649935649936,
+                "precision": 0.9996953077391835
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0009645738337425465,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.001,
+              "optimal_mu": 53.269187927246094,
+              "per_class_lambdas": {
+                "0": 0.9994961023330688,
+                "1": 0.9999862909317017,
+                "2": 0.9984098672866821,
+                "3": 0.9952078461647034,
+                "4": 0.9953318238258362,
+                "5": 0.9990888833999634,
+                "6": 0.9916348457336426,
+                "7": 0.9998804330825806
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.0025,
+          "fixed_0.5": {
+            "empirical_risk": 0.00037261090654041733,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9993827700926803,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13192,
+              "false_negatives": 17,
+              "false_positives": 7,
+              "recall": 0.9987129987129987,
+              "precision": 0.9994696567921812
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0004822023496405401,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9965854321172085,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13187,
+              "false_negatives": 22,
+              "false_positives": 14,
+              "recall": 0.9983344689227042,
+              "precision": 0.9989394742822514
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.001841136244082062,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": true,
+              "macro_f1": 0.9957492348770778,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 13125,
+                "false_negatives": 84,
+                "false_positives": 4,
+                "recall": 0.9936406995230525,
+                "precision": 0.9996953309467591
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0009207295685724307,
+              "finite_sample_correction": 0.001538393189004903,
+              "adjusted_alpha": 0.0009616068109950971,
+              "optimal_mu": 60.23099660873413,
+              "per_class_lambdas": {
+                "0": 0.9994961023330688,
+                "1": 0.9999862909317017,
+                "2": 0.9984098672866821,
+                "3": 0.9952078461647034,
+                "4": 0.9953318238258362,
+                "5": 0.9990888833999634,
+                "6": 0.9889940619468689,
+                "7": 0.9998804330825806
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.0037480273540241977,
+              "risk_budget_alpha": 0.0025,
+              "risk_satisfied": false,
+              "macro_f1": 0.9824903868057706,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 13038,
+                "false_negatives": 171,
+                "false_positives": 3,
+                "recall": 0.9870542811719283,
+                "precision": 0.9997699562916954
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.0023675903191862505,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.0025,
+              "optimal_mu": 1.3978675603866577,
+              "per_class_lambdas": {
+                "0": 0.99983811378479,
+                "1": 0.9999862909317017,
+                "2": 0.9992634654045105,
+                "3": 0.9992465972900391,
+                "4": 0.9991602897644043,
+                "5": 0.9999679327011108,
+                "6": 0.9993259906768799,
+                "7": 0.9999556541442871
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.005,
+          "fixed_0.5": {
+            "empirical_risk": 0.00037261090654041733,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9993827700926803,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13192,
+              "false_negatives": 17,
+              "false_positives": 7,
+              "recall": 0.9987129987129987,
+              "precision": 0.9994696567921812
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0004822023496405401,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9965854321172085,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13187,
+              "false_negatives": 22,
+              "false_positives": 14,
+              "recall": 0.9983344689227042,
+              "precision": 0.9989394742822514
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.0040329651060845165,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": true,
+              "macro_f1": 0.9821479689267817,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 13025,
+                "false_negatives": 184,
+                "false_positives": 3,
+                "recall": 0.9860701037171625,
+                "precision": 0.9997697267424009
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.002586811645036829,
+              "finite_sample_correction": 0.002172888465296858,
+              "adjusted_alpha": 0.002827111534703142,
+              "optimal_mu": 1.3438289165496826,
+              "per_class_lambdas": {
+                "0": 0.99983811378479,
+                "1": 0.9999862909317017,
+                "2": 0.9992634654045105,
+                "3": 0.9993075132369995,
+                "4": 0.9991602897644043,
+                "5": 0.9999679327011108,
+                "6": 0.9995711445808411,
+                "7": 0.9999556541442871
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.005457653866386113,
+              "risk_budget_alpha": 0.005,
+              "risk_satisfied": false,
+              "macro_f1": 0.9767719630195419,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 12960,
+                "false_negatives": 249,
+                "false_positives": 3,
+                "recall": 0.9811492164433341,
+                "precision": 0.9997685720897941
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.004866713433882848,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.005,
+              "optimal_mu": 0.31403589248657227,
+              "per_class_lambdas": {
+                "0": 0.999866247177124,
+                "1": 0.9999862909317017,
+                "2": 0.9997490048408508,
+                "3": 0.9995741248130798,
+                "4": 0.9996399879455566,
+                "5": 0.9999881982803345,
+                "6": 0.9996911287307739,
+                "7": 0.9999556541442871
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.01,
+          "fixed_0.5": {
+            "empirical_risk": 0.00037261090654041733,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9993827700926803,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13192,
+              "false_negatives": 17,
+              "false_positives": 7,
+              "recall": 0.9987129987129987,
+              "precision": 0.9994696567921812
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0004822023496405401,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9965854321172085,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13187,
+              "false_negatives": 22,
+              "false_positives": 14,
+              "recall": 0.9983344689227042,
+              "precision": 0.9989394742822514
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.00727687182184815,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": true,
+              "macro_f1": 0.9742145859227447,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 12877,
+                "false_negatives": 332,
+                "false_positives": 3,
+                "recall": 0.9748656219244455,
+                "precision": 0.9997670807453416
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.006927393896878288,
+              "finite_sample_correction": 0.0030651976875737397,
+              "adjusted_alpha": 0.0069348023124262605,
+              "optimal_mu": 0.21570142112889812,
+              "per_class_lambdas": {
+                "0": 0.999893069267273,
+                "1": 0.9999862909317017,
+                "2": 0.999830961227417,
+                "3": 0.9998144507408142,
+                "4": 0.9998157620429993,
+                "5": 0.9999881982803345,
+                "6": 0.9996911287307739,
+                "7": 0.9999556541442871
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.010192004208311414,
+              "risk_budget_alpha": 0.01,
+              "risk_satisfied": false,
+              "macro_f1": 0.9705067013523859,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 12744,
+                "false_negatives": 465,
+                "false_positives": 3,
+                "recall": 0.9647967295026119,
+                "precision": 0.9997646505060014
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.00968958260259558,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.01,
+              "optimal_mu": 0.08836507797241211,
+              "per_class_lambdas": {
+                "0": 0.9999735355377197,
+                "1": 0.9999862909317017,
+                "2": 0.999908447265625,
+                "3": 0.9998238682746887,
+                "4": 0.9998471736907959,
+                "5": 0.9999881982803345,
+                "6": 0.9998738765716553,
+                "7": 0.9999785423278809
+              }
+            }
+          }
+        },
+        {
+          "alpha": 0.02,
+          "fixed_0.5": {
+            "empirical_risk": 0.00037261090654041733,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9993827700926803,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13192,
+              "false_negatives": 17,
+              "false_positives": 7,
+              "recall": 0.9987129987129987,
+              "precision": 0.9994696567921812
+            }
+          },
+          "per_class_f1": {
+            "empirical_risk": 0.0004822023496405401,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9965854321172085,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13187,
+              "false_negatives": 22,
+              "false_positives": 14,
+              "recall": 0.9983344689227042,
+              "precision": 0.9989394742822514
+            }
+          },
+          "crc_clt": {
+            "test": {
+              "empirical_risk": 0.016175697001578115,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": true,
+              "macro_f1": 0.9409150326078367,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 12471,
+                "false_negatives": 738,
+                "false_positives": 1,
+                "recall": 0.9441290029525323,
+                "precision": 0.9999198203976908
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.015608558400561207,
+              "finite_sample_correction": 0.00431289542215938,
+              "adjusted_alpha": 0.01568710457784062,
+              "optimal_mu": 0.035889816332797864,
+              "per_class_lambdas": {
+                "0": 0.9999774694442749,
+                "1": 0.9999879598617554,
+                "2": 0.9999654293060303,
+                "3": 0.9999219179153442,
+                "4": 0.9999418258666992,
+                "5": 0.9999966621398926,
+                "6": 0.9999374151229858,
+                "7": 0.9999818801879883
+              }
+            }
+          },
+          "crc_no_correction": {
+            "test": {
+              "empirical_risk": 0.020800455900403296,
+              "risk_budget_alpha": 0.02,
+              "risk_satisfied": false,
+              "macro_f1": 0.8941147428677024,
+              "critical_defects": {
+                "total_positives": 13209,
+                "true_positives": 12260,
+                "false_negatives": 949,
+                "false_positives": 1,
+                "recall": 0.9281550458021046,
+                "precision": 0.9999184405839654
+              }
+            },
+            "selection": {
+              "calibration_empirical_risk": 0.019729919326552086,
+              "finite_sample_correction": 0.0,
+              "adjusted_alpha": 0.02,
+              "optimal_mu": 0.014614224433898926,
+              "per_class_lambdas": {
+                "0": 0.9999837875366211,
+                "1": 0.9999879598617554,
+                "2": 0.9999802112579346,
+                "3": 0.9999454021453857,
+                "4": 0.9999598264694214,
+                "5": 0.9999995231628418,
+                "6": 0.9999558925628662,
+                "7": 0.9999955892562866
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "alpha_0.0010": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "test_macro_f1": {
+          "mean": 0.9982491083509951,
+          "std": 0.0013457105118413178
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "per_class_f1": {
+        "test_empirical_risk": {
+          "mean": 0.0010082412765211293,
+          "std": 0.000528771615019061
+        },
+        "test_recall": {
+          "mean": 0.9964976038806377,
+          "std": 0.0018478288813801918
+        },
+        "test_precision": {
+          "mean": 0.9984483130321857,
+          "std": 0.0008572389603745375
+        },
+        "test_macro_f1": {
+          "mean": 0.9922143360664336,
+          "std": 0.004209995100189139
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.00043105967619381613,
+          "std": 0.00032130214254626253
+        },
+        "test_recall": {
+          "mean": 0.9985086848567741,
+          "std": 0.0011080730908199943
+        },
+        "test_precision": {
+          "mean": 0.7638223437177015,
+          "std": 0.03876688311615548
+        },
+        "test_macro_f1": {
+          "mean": 0.9203863297861693,
+          "std": 0.013023898361042315
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_no_correction": {
+        "test_empirical_risk": {
+          "mean": 0.0014173826640949208,
+          "std": 0.00038646417544678806
+        },
+        "test_recall": {
+          "mean": 0.9950894916344145,
+          "std": 0.001324316687164199
+        },
+        "test_precision": {
+          "mean": 0.9083885747137512,
+          "std": 0.12901884434059258
+        },
+        "test_macro_f1": {
+          "mean": 0.9561434141802218,
+          "std": 0.04768710613994852
+        },
+        "risk_satisfied_rate": 0.3333333333333333
+      }
+    },
+    "alpha_0.0025": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "test_macro_f1": {
+          "mean": 0.9982491083509951,
+          "std": 0.0013457105118413178
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "per_class_f1": {
+        "test_empirical_risk": {
+          "mean": 0.0010082412765211293,
+          "std": 0.000528771615019061
+        },
+        "test_recall": {
+          "mean": 0.9964976038806377,
+          "std": 0.0018478288813801918
+        },
+        "test_precision": {
+          "mean": 0.9984483130321857,
+          "std": 0.0008572389603745375
+        },
+        "test_macro_f1": {
+          "mean": 0.9922143360664336,
+          "std": 0.004209995100189139
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0013808521830615463,
+          "std": 0.0003758203620787797
+        },
+        "test_recall": {
+          "mean": 0.9952160286809618,
+          "std": 0.0012872871477484673
+        },
+        "test_precision": {
+          "mean": 0.9083886290455968,
+          "std": 0.12901888273592826
+        },
+        "test_macro_f1": {
+          "mean": 0.9597739240405739,
+          "std": 0.05000071331630166
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_no_correction": {
+        "test_empirical_risk": {
+          "mean": 0.0032877432930036826,
+          "std": 0.00040534021587118466
+        },
+        "test_recall": {
+          "mean": 0.9886006262130254,
+          "std": 0.001391064892086053
+        },
+        "test_precision": {
+          "mean": 0.999281511060741,
+          "std": 0.0005364081441812601
+        },
+        "test_macro_f1": {
+          "mean": 0.9792550705778024,
+          "std": 0.004247359930550004
+        },
+        "risk_satisfied_rate": 0.0
+      }
+    },
+    "alpha_0.0050": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "test_macro_f1": {
+          "mean": 0.9982491083509951,
+          "std": 0.0013457105118413178
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "per_class_f1": {
+        "test_empirical_risk": {
+          "mean": 0.0010082412765211293,
+          "std": 0.000528771615019061
+        },
+        "test_recall": {
+          "mean": 0.9964976038806377,
+          "std": 0.0018478288813801918
+        },
+        "test_precision": {
+          "mean": 0.9984483130321857,
+          "std": 0.0008572389603745375
+        },
+        "test_macro_f1": {
+          "mean": 0.9922143360664336,
+          "std": 0.004209995100189139
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0035288444678239516,
+          "std": 0.00042084636226298025
+        },
+        "test_recall": {
+          "mean": 0.9877649796780642,
+          "std": 0.001440500216580178
+        },
+        "test_precision": {
+          "mean": 0.9993065360212149,
+          "std": 0.0005501192868743058
+        },
+        "test_macro_f1": {
+          "mean": 0.9789525851236952,
+          "std": 0.004179922442646727
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_no_correction": {
+        "test_empirical_risk": {
+          "mean": 0.005158103921912444,
+          "std": 0.0002953326163336218
+        },
+        "test_recall": {
+          "mean": 0.9821139165518048,
+          "std": 0.001012800965967684
+        },
+        "test_precision": {
+          "mean": 0.9994834052146765,
+          "std": 0.00030062336895170683
+        },
+        "test_macro_f1": {
+          "mean": 0.9745820981341238,
+          "std": 0.002567284110493181
+        },
+        "risk_satisfied_rate": 0.3333333333333333
+      }
+    },
+    "alpha_0.0100": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "test_macro_f1": {
+          "mean": 0.9982491083509951,
+          "std": 0.0013457105118413178
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "per_class_f1": {
+        "test_empirical_risk": {
+          "mean": 0.0010082412765211293,
+          "std": 0.000528771615019061
+        },
+        "test_recall": {
+          "mean": 0.9964976038806377,
+          "std": 0.0018478288813801918
+        },
+        "test_precision": {
+          "mean": 0.9984483130321857,
+          "std": 0.0008572389603745375
+        },
+        "test_macro_f1": {
+          "mean": 0.9922143360664336,
+          "std": 0.004209995100189139
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0072622596294348,
+          "std": 0.0003759623686442401
+        },
+        "test_recall": {
+          "mean": 0.9748142471147009,
+          "std": 0.001354882414944023
+        },
+        "test_precision": {
+          "mean": 0.999531268482125,
+          "std": 0.0002800061920403501
+        },
+        "test_macro_f1": {
+          "mean": 0.971208740073705,
+          "std": 0.00263548788280174
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_no_correction": {
+        "test_empirical_risk": {
+          "mean": 0.010308901747618213,
+          "std": 0.0004373905414429765
+        },
+        "test_recall": {
+          "mean": 0.9642481471907237,
+          "std": 0.0016092363186763132
+        },
+        "test_precision": {
+          "mean": 0.9995524260405886,
+          "std": 0.0002462661349253863
+        },
+        "test_macro_f1": {
+          "mean": 0.9551740930064759,
+          "std": 0.0117120641569434
+        },
+        "risk_satisfied_rate": 0.3333333333333333
+      }
+    },
+    "alpha_0.0200": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0008328949675609328,
+          "std": 0.0006050400553148457
+        },
+        "test_recall": {
+          "mean": 0.9971052034032207,
+          "std": 0.0021114811529693435
+        },
+        "test_precision": {
+          "mean": 0.9983971942573708,
+          "std": 0.0010691576737103705
+        },
+        "test_macro_f1": {
+          "mean": 0.9982491083509951,
+          "std": 0.0013457105118413178
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "per_class_f1": {
+        "test_empirical_risk": {
+          "mean": 0.0010082412765211293,
+          "std": 0.000528771615019061
+        },
+        "test_recall": {
+          "mean": 0.9964976038806377,
+          "std": 0.0018478288813801918
+        },
+        "test_precision": {
+          "mean": 0.9984483130321857,
+          "std": 0.0008572389603745375
+        },
+        "test_macro_f1": {
+          "mean": 0.9922143360664336,
+          "std": 0.004209995100189139
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.016351043310538313,
+          "std": 0.00016402145304111722
+        },
+        "test_recall": {
+          "mean": 0.9432975718379693,
+          "std": 0.0007609913607818018
+        },
+        "test_precision": {
+          "mean": 0.9997037071360317,
+          "std": 0.00025064289736829694
+        },
+        "test_macro_f1": {
+          "mean": 0.9334690659857509,
+          "std": 0.00553655081020389
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_no_correction": {
+        "test_empirical_risk": {
+          "mean": 0.020478987667309604,
+          "std": 0.00022801575975111302
+        },
+        "test_recall": {
+          "mean": 0.9289871005363572,
+          "std": 0.0006208591392714983
+        },
+        "test_precision": {
+          "mean": 0.9996994002459137,
+          "std": 0.0002540894748263036
+        },
+        "test_macro_f1": {
+          "mean": 0.9112935962999292,
+          "std": 0.012460299011115656
+        },
+        "risk_satisfied_rate": 0.0
+      }
+    }
+  }
+}

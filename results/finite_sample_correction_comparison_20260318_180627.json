@@ -1,0 +1,473 @@
+{
+  "timestamp": "2026-03-18 18:06:27",
+  "model_name": "resnet18",
+  "model_path": "./checkpoints\\resnet18_best_model.pt",
+  "seeds": [
+    42,
+    52,
+    62
+  ],
+  "per_seed_results": [
+    {
+      "seed": 42,
+      "data_split": {
+        "calibration": 2851,
+        "test": 5703
+      },
+      "settings": {
+        "with_finite_sample_correction": {
+          "use_finite_sample_correction": true,
+          "correction": 0.002172888465296858,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.002827111534703142,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.9894241094589233,
+            "empirical_risk": 0.0028060329708874078,
+            "optimal_mu": 90.82026767730713,
+            "per_class_lambdas": {
+              "0": "0.9982065",
+              "1": "0.9996662",
+              "2": "0.98064166",
+              "3": "0.97634107",
+              "4": "0.9781466",
+              "5": "0.99993706",
+              "6": "0.9784894",
+              "7": "0.99942833"
+            },
+            "per_class_risks": {
+              "0": 4.3844265170115746e-05,
+              "1": 0.0,
+              "2": 0.001052262364082778,
+              "3": 0.00021922132585057875,
+              "4": 0.0006576639775517362,
+              "5": 4.3844265170115746e-05,
+              "6": 0.0007015082427218519,
+              "7": 8.768853034023149e-05
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.9894241094589233,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.9982065",
+              "1": "0.9996662",
+              "2": "0.98064166",
+              "3": "0.97634107",
+              "4": "0.9781466",
+              "5": "0.99993706",
+              "6": "0.9784894",
+              "7": "0.99942833"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.0035507627564439767,
+            "risk_satisfied": true,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12938,
+              "false_negatives": 162,
+              "false_positives": 19,
+              "recall": 0.9876335877862595,
+              "precision": 0.9985336111754264
+            }
+          }
+        },
+        "without_finite_sample_correction": {
+          "use_finite_sample_correction": false,
+          "correction": 0.0,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.005,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.9990597367286682,
+            "empirical_risk": 0.004822869168712733,
+            "optimal_mu": 8.62511134147644,
+            "per_class_lambdas": {
+              "0": "0.9990689",
+              "1": "0.9996662",
+              "2": "0.99905056",
+              "3": "0.99793684",
+              "4": "0.9952158",
+              "5": "0.99993706",
+              "6": "0.9981154",
+              "7": "0.9998272"
+            },
+            "per_class_risks": {
+              "0": 8.768853034023149e-05,
+              "1": 0.0,
+              "2": 0.0014907050157839355,
+              "3": 0.0007453525078919678,
+              "4": 0.001052262364082778,
+              "5": 4.3844265170115746e-05,
+              "6": 0.0012714836899333567,
+              "7": 0.00013153279551034725
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.9990597367286682,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.9990689",
+              "1": "0.9996662",
+              "2": "0.99905056",
+              "3": "0.99793684",
+              "4": "0.9952158",
+              "5": "0.99993706",
+              "6": "0.9981154",
+              "7": "0.9998272"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.0052603892688058915,
+            "risk_satisfied": false,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12860,
+              "false_negatives": 240,
+              "false_positives": 12,
+              "recall": 0.981679389312977,
+              "precision": 0.9990677439403356
+            }
+          }
+        }
+      },
+      "delta": {
+        "test_empirical_weighted_fnr": -0.0017096265123619147,
+        "test_recall": 0.00595419847328249,
+        "test_precision": -0.000534132764909212
+      }
+    },
+    {
+      "seed": 52,
+      "data_split": {
+        "calibration": 2851,
+        "test": 5703
+      },
+      "settings": {
+        "with_finite_sample_correction": {
+          "use_finite_sample_correction": true,
+          "correction": 0.002172888465296858,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.002827111534703142,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.9994350671768188,
+            "empirical_risk": 0.002630655910206945,
+            "optimal_mu": 2.1748684883279736,
+            "per_class_lambdas": {
+              "0": "0.99957854",
+              "1": "0.9998652",
+              "2": "0.99929154",
+              "3": "0.99904066",
+              "4": "0.9987023",
+              "5": "0.9999243",
+              "6": "0.9990393",
+              "7": "0.9998858"
+            },
+            "per_class_risks": {
+              "0": 4.3844265170115746e-05,
+              "1": 4.3844265170115746e-05,
+              "2": 0.0006138197123816205,
+              "3": 0.000526131182041389,
+              "4": 0.0008330410382321993,
+              "5": 4.3844265170115746e-05,
+              "6": 0.000526131182041389,
+              "7": 0.0
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.9994350671768188,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.99957854",
+              "1": "0.9998652",
+              "2": "0.99929154",
+              "3": "0.99904066",
+              "4": "0.9987023",
+              "5": "0.9999243",
+              "6": "0.9990393",
+              "7": "0.9998858"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.0030028055409433633,
+            "risk_satisfied": true,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 13025,
+              "false_negatives": 137,
+              "false_positives": 5,
+              "recall": 0.9895912475307704,
+              "precision": 0.9996162701458173
+            }
+          }
+        },
+        "without_finite_sample_correction": {
+          "use_finite_sample_correction": false,
+          "correction": 0.0,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.005,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.9998142719268799,
+            "empirical_risk": 0.004822869168712733,
+            "optimal_mu": 0.6364551385513835,
+            "per_class_lambdas": {
+              "0": "0.99990857",
+              "1": "0.99996257",
+              "2": "0.99972004",
+              "3": "0.99934787",
+              "4": "0.99950945",
+              "5": "0.999969",
+              "6": "0.9995858",
+              "7": "0.9999192"
+            },
+            "per_class_risks": {
+              "0": 0.0002630655910206945,
+              "1": 0.00013153279551034725,
+              "2": 0.0011399508944230094,
+              "3": 0.0007015082427218519,
+              "4": 0.0014468607506138197,
+              "5": 8.768853034023149e-05,
+              "6": 0.0010084180989126622,
+              "7": 4.3844265170115746e-05
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.9998142719268799,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.99990857",
+              "1": "0.99996257",
+              "2": "0.99972004",
+              "3": "0.99934787",
+              "4": "0.99950945",
+              "5": "0.999969",
+              "6": "0.9995858",
+              "7": "0.9999192"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.004756268630545327,
+            "risk_satisfied": true,
+            "critical_defects": {
+              "total_positives": 13162,
+              "true_positives": 12945,
+              "false_negatives": 217,
+              "false_positives": 5,
+              "recall": 0.9835131438991035,
+              "precision": 0.9996138996138996
+            }
+          }
+        }
+      },
+      "delta": {
+        "test_empirical_weighted_fnr": -0.0017534630896019637,
+        "test_recall": 0.006078103631666942,
+        "test_precision": 2.370531917761376e-06
+      }
+    },
+    {
+      "seed": 62,
+      "data_split": {
+        "calibration": 2851,
+        "test": 5703
+      },
+      "settings": {
+        "with_finite_sample_correction": {
+          "use_finite_sample_correction": true,
+          "correction": 0.002172888465296858,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.002827111534703142,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.9997045993804932,
+            "empirical_risk": 0.002586811645036829,
+            "optimal_mu": 1.3438289165496826,
+            "per_class_lambdas": {
+              "0": "0.9998381",
+              "1": "0.9999863",
+              "2": "0.99926347",
+              "3": "0.9993075",
+              "4": "0.9991603",
+              "5": "0.99996793",
+              "6": "0.99957114",
+              "7": "0.99995565"
+            },
+            "per_class_risks": {
+              "0": 8.768853034023149e-05,
+              "1": 0.0,
+              "2": 0.00039459838653104173,
+              "3": 0.00035075412136092597,
+              "4": 0.0007453525078919678,
+              "5": 8.768853034023149e-05,
+              "6": 0.0008330410382321993,
+              "7": 8.768853034023149e-05
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.9997045993804932,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.9998381",
+              "1": "0.9999863",
+              "2": "0.99926347",
+              "3": "0.9993075",
+              "4": "0.9991603",
+              "5": "0.99996793",
+              "6": "0.99957114",
+              "7": "0.99995565"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.0040329651060845165,
+            "risk_satisfied": true,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 13025,
+              "false_negatives": 184,
+              "false_positives": 3,
+              "recall": 0.9860701037171625,
+              "precision": 0.9997697267424009
+            }
+          }
+        },
+        "without_finite_sample_correction": {
+          "use_finite_sample_correction": false,
+          "correction": 0.0,
+          "alpha": 0.005,
+          "adjusted_alpha": 0.005,
+          "calibration": {
+            "threshold_strategy": "lagrangian",
+            "optimal_lambda": 0.999807596206665,
+            "empirical_risk": 0.004866713433882848,
+            "optimal_mu": 0.31403589248657227,
+            "per_class_lambdas": {
+              "0": "0.99986625",
+              "1": "0.9999863",
+              "2": "0.999749",
+              "3": "0.9995741",
+              "4": "0.99964",
+              "5": "0.9999882",
+              "6": "0.9996911",
+              "7": "0.99995565"
+            },
+            "per_class_risks": {
+              "0": 0.00013153279551034725,
+              "1": 0.0,
+              "2": 0.0010084180989126622,
+              "3": 0.0007453525078919678,
+              "4": 0.0016222378112942827,
+              "5": 0.00013153279551034725,
+              "6": 0.0011399508944230094,
+              "7": 8.768853034023149e-05
+            },
+            "calibration_size": 2851
+          },
+          "test": {
+            "num_samples": 5703,
+            "optimal_lambda": 0.999807596206665,
+            "threshold_strategy": "lagrangian",
+            "per_class_lambdas": {
+              "0": "0.99986625",
+              "1": "0.9999863",
+              "2": "0.999749",
+              "3": "0.9995741",
+              "4": "0.99964",
+              "5": "0.9999882",
+              "6": "0.9996911",
+              "7": "0.99995565"
+            },
+            "risk_budget_alpha": 0.005,
+            "empirical_weighted_fnr": 0.005457653866386113,
+            "risk_satisfied": false,
+            "critical_defects": {
+              "total_positives": 13209,
+              "true_positives": 12960,
+              "false_negatives": 249,
+              "false_positives": 3,
+              "recall": 0.9811492164433341,
+              "precision": 0.9997685720897941
+            }
+          }
+        }
+      },
+      "delta": {
+        "test_empirical_weighted_fnr": -0.0014246887603015963,
+        "test_recall": 0.004920887273828445,
+        "test_precision": 1.154652606860651e-06
+      }
+    }
+  ],
+  "aggregate": {
+    "num_seeds": 3,
+    "with_finite_sample_correction": {
+      "test_empirical_weighted_fnr": {
+        "mean": 0.0035288444678239516,
+        "std": 0.0005154294238253919,
+        "min": 0.0030028055409433633,
+        "max": 0.0040329651060845165
+      },
+      "test_recall": {
+        "mean": 0.9877649796780642,
+        "std": 0.0017642452524950464,
+        "min": 0.9860701037171625,
+        "max": 0.9895912475307704
+      },
+      "test_precision": {
+        "mean": 0.9993065360212149,
+        "std": 0.0006737557752529044,
+        "min": 0.9985336111754264,
+        "max": 0.9997697267424009
+      },
+      "risk_satisfied_rate": 1.0
+    },
+    "without_finite_sample_correction": {
+      "test_empirical_weighted_fnr": {
+        "mean": 0.005158103921912444,
+        "std": 0.0003617071072092631,
+        "min": 0.004756268630545327,
+        "max": 0.005457653866386113
+      },
+      "test_recall": {
+        "mean": 0.9821139165518048,
+        "std": 0.0012404227888093682,
+        "min": 0.9811492164433341,
+        "max": 0.9835131438991035
+      },
+      "test_precision": {
+        "mean": 0.9994834052146765,
+        "std": 0.0003681869293440644,
+        "min": 0.9990677439403356,
+        "max": 0.9997685720897941
+      },
+      "risk_satisfied_rate": 0.3333333333333333
+    },
+    "delta_with_minus_without": {
+      "test_empirical_weighted_fnr": {
+        "mean": -0.0016292594540884917,
+        "std": 0.00017851411132840296,
+        "min": -0.0017534630896019637,
+        "max": -0.0014246887603015963
+      },
+      "test_recall": {
+        "mean": 0.0056510631262592925,
+        "std": 0.0006353783940876534,
+        "min": 0.004920887273828445,
+        "max": 0.006078103631666942
+      },
+      "test_precision": {
+        "mean": -0.00017686919346153,
+        "std": 0.00030939992599108586,
+        "min": -0.000534132764909212,
+        "max": 2.370531917761376e-06
+      }
+    }
+  }
+}

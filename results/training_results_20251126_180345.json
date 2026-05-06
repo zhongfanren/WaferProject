@@ -1,0 +1,26 @@
+[
+  {
+    "model": "simple_cnn",
+    "description": "Simple CNN (Baseline)",
+    "pretrained": false,
+    "status": "success",
+    "time": "0h 1m 24s",
+    "time_seconds": 84.9410891532898
+  },
+  {
+    "model": "resnet18",
+    "description": "ResNet18 (Pretrained on ImageNet)",
+    "pretrained": true,
+    "status": "success",
+    "time": "0h 3m 40s",
+    "time_seconds": 220.50274062156677
+  },
+  {
+    "model": "convnext_tiny",
+    "description": "ConvNeXt-Tiny (Pretrained on ImageNet)",
+    "pretrained": true,
+    "status": "success",
+    "time": "0h 7m 58s",
+    "time_seconds": 478.7385210990906
+  }
+]

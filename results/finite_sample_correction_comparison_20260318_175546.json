@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-03-18 17:55:46",
+  "model_name": "resnet18",
+  "model_path": "./checkpoints\\resnet18_best_model.pt",
+  "data_split": {
+    "calibration": 2851,
+    "test": 5703
+  },
+  "settings": {
+    "with_finite_sample_correction": {
+      "use_finite_sample_correction": true,
+      "correction": 0.002172888465296858,
+      "alpha": 0.005,
+      "adjusted_alpha": 0.002827111534703142,
+      "calibration": {
+        "threshold_strategy": "lagrangian",
+        "optimal_lambda": 0.9894241094589233,
+        "empirical_risk": 0.0028060329708874078,
+        "optimal_mu": 90.82026767730713,
+        "per_class_lambdas": {
+          "0": "0.9982065",
+          "1": "0.9996662",
+          "2": "0.98064166",
+          "3": "0.97634107",
+          "4": "0.9781466",
+          "5": "0.99993706",
+          "6": "0.9784894",
+          "7": "0.99942833"
+        },
+        "per_class_risks": {
+          "0": 4.3844265170115746e-05,
+          "1": 0.0,
+          "2": 0.001052262364082778,
+          "3": 0.00021922132585057875,
+          "4": 0.0006576639775517362,
+          "5": 4.3844265170115746e-05,
+          "6": 0.0007015082427218519,
+          "7": 8.768853034023149e-05
+        },
+        "calibration_size": 2851
+      },
+      "test": {
+        "num_samples": 5703,
+        "optimal_lambda": 0.9894241094589233,
+        "threshold_strategy": "lagrangian",
+        "per_class_lambdas": {
+          "0": "0.9982065",
+          "1": "0.9996662",
+          "2": "0.98064166",
+          "3": "0.97634107",
+          "4": "0.9781466",
+          "5": "0.99993706",
+          "6": "0.9784894",
+          "7": "0.99942833"
+        },
+        "risk_budget_alpha": 0.005,
+        "empirical_weighted_fnr": 0.0035507627564439767,
+        "risk_satisfied": true,
+        "critical_defects": {
+          "total_positives": 13100,
+          "true_positives": 12938,
+          "false_negatives": 162,
+          "false_positives": 19,
+          "recall": 0.9876335877862595,
+          "precision": 0.9985336111754264
+        }
+      }
+    },
+    "without_finite_sample_correction": {
+      "use_finite_sample_correction": false,
+      "correction": 0.0,
+      "alpha": 0.005,
+      "adjusted_alpha": 0.005,
+      "calibration": {
+        "threshold_strategy": "lagrangian",
+        "optimal_lambda": 0.9990597367286682,
+        "empirical_risk": 0.004822869168712733,
+        "optimal_mu": 8.62511134147644,
+        "per_class_lambdas": {
+          "0": "0.9990689",
+          "1": "0.9996662",
+          "2": "0.99905056",
+          "3": "0.99793684",
+          "4": "0.9952158",
+          "5": "0.99993706",
+          "6": "0.9981154",
+          "7": "0.9998272"
+        },
+        "per_class_risks": {
+          "0": 8.768853034023149e-05,
+          "1": 0.0,
+          "2": 0.0014907050157839355,
+          "3": 0.0007453525078919678,
+          "4": 0.001052262364082778,
+          "5": 4.3844265170115746e-05,
+          "6": 0.0012714836899333567,
+          "7": 0.00013153279551034725
+        },
+        "calibration_size": 2851
+      },
+      "test": {
+        "num_samples": 5703,
+        "optimal_lambda": 0.9990597367286682,
+        "threshold_strategy": "lagrangian",
+        "per_class_lambdas": {
+          "0": "0.9990689",
+          "1": "0.9996662",
+          "2": "0.99905056",
+          "3": "0.99793684",
+          "4": "0.9952158",
+          "5": "0.99993706",
+          "6": "0.9981154",
+          "7": "0.9998272"
+        },
+        "risk_budget_alpha": 0.005,
+        "empirical_weighted_fnr": 0.0052603892688058915,
+        "risk_satisfied": false,
+        "critical_defects": {
+          "total_positives": 13100,
+          "true_positives": 12860,
+          "false_negatives": 240,
+          "false_positives": 12,
+          "recall": 0.981679389312977,
+          "precision": 0.9990677439403356
+        }
+      }
+    }
+  },
+  "delta": {
+    "test_empirical_weighted_fnr": -0.0017096265123619147,
+    "test_recall": 0.00595419847328249,
+    "test_precision": -0.000534132764909212
+  }
+}

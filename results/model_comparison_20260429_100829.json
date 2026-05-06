@@ -1,0 +1,309 @@
+{
+  "timestamp": "2026-04-29 10:08:29",
+  "alpha": 0.005,
+  "models": [
+    "simple_cnn",
+    "resnet18",
+    "convnext_tiny",
+    "deit_s"
+  ],
+  "seeds": [
+    42
+  ],
+  "model_results": {
+    "simple_cnn": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.0032219884271436085,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.979834157680824,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 12953,
+            "false_negatives": 147,
+            "false_positives": 53,
+            "recall": 0.9887786259541985,
+            "precision": 0.9959249577118253
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0031343152726635106,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9479952481517168,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12957,
+              "false_negatives": 143,
+              "false_positives": 636,
+              "recall": 0.9890839694656488,
+              "precision": 0.9532112116530567
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0027621887057172924,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 666.3225860143768
+          }
+        }
+      }
+    ],
+    "resnet18": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.0016877082237418903,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": true,
+          "macro_f1": 0.9963584521653546,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 13023,
+            "false_negatives": 77,
+            "false_positives": 40,
+            "recall": 0.9941221374045801,
+            "precision": 0.9969379162520094
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0035507627564439767,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.9730479489221822,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12938,
+              "false_negatives": 162,
+              "false_positives": 19,
+              "recall": 0.9876335877862595,
+              "precision": 0.9985336111754264
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0028060329708874078,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 90.82026767730713
+          }
+        }
+      }
+    ],
+    "convnext_tiny": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.22624057513589338,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.08188892819243014,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 2778,
+            "false_negatives": 10322,
+            "false_positives": 2925,
+            "recall": 0.21206106870229008,
+            "precision": 0.48711204629142557
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0008548132561809574,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.4390165289647778,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 13061,
+              "false_negatives": 39,
+              "false_positives": 21597,
+              "recall": 0.9970229007633588,
+              "precision": 0.37685382884182583
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.000526131182041389,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 0.39538831090365534
+          }
+        }
+      }
+    ],
+    "deit_s": [
+      {
+        "seed": 42,
+        "fixed_0.5": {
+          "empirical_risk": 0.016066105558477994,
+          "risk_budget_alpha": 0.005,
+          "risk_satisfied": false,
+          "macro_f1": 0.9144422743659202,
+          "critical_defects": {
+            "total_positives": 13100,
+            "true_positives": 12367,
+            "false_negatives": 733,
+            "false_positives": 1216,
+            "recall": 0.9440458015267176,
+            "precision": 0.910476330707502
+          }
+        },
+        "crc_clt": {
+          "test": {
+            "empirical_risk": 0.0042521479922847626,
+            "risk_budget_alpha": 0.005,
+            "risk_satisfied": true,
+            "macro_f1": 0.7991859650653772,
+            "critical_defects": {
+              "total_positives": 13100,
+              "true_positives": 12906,
+              "false_negatives": 194,
+              "false_positives": 8201,
+              "recall": 0.9851908396946565,
+              "precision": 0.6114559150992561
+            }
+          },
+          "selection": {
+            "calibration_empirical_risk": 0.0027621887057172924,
+            "finite_sample_correction": 0.002172888465296858,
+            "adjusted_alpha": 0.002827111534703142,
+            "optimal_mu": 390.89964380265906
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "simple_cnn": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0032219884271436085,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9887786259541985,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.9959249577118253,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0031343152726635106,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9890839694656488,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.9532112116530567,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "resnet18": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.0016877082237418903,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9941221374045801,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.9969379162520094,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0035507627564439767,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9876335877862595,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.9985336111754264,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "convnext_tiny": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.22624057513589338,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.21206106870229008,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.48711204629142557,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 0.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0008548132561809574,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9970229007633588,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.37685382884182583,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    },
+    "deit_s": {
+      "fixed_0.5": {
+        "test_empirical_risk": {
+          "mean": 0.016066105558477994,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9440458015267176,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.910476330707502,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 0.0
+      },
+      "crc_clt": {
+        "test_empirical_risk": {
+          "mean": 0.0042521479922847626,
+          "std": 0.0
+        },
+        "test_recall": {
+          "mean": 0.9851908396946565,
+          "std": 0.0
+        },
+        "test_precision": {
+          "mean": 0.6114559150992561,
+          "std": 0.0
+        },
+        "risk_satisfied_rate": 1.0
+      }
+    }
+  }
+}

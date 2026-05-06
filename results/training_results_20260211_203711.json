@@ -1,0 +1,34 @@
+{
+  "timestamp": "20260211_203711",
+  "model_name": "resnet18",
+  "training": {
+    "best_epoch": 17,
+    "best_val_f1": 0.9967272525724316,
+    "num_epochs": 20
+  },
+  "crc": {
+    "alpha": 0.05,
+    "optimal_lambda": 0.0,
+    "calibration_risk": 0.0,
+    "calibration_size": 2851
+  },
+  "test_results": {
+    "num_samples": 5703,
+    "optimal_lambda": 0.0,
+    "risk_budget_alpha": 0.05,
+    "empirical_weighted_fnr": 0.05435735577766088,
+    "risk_satisfied": "False",
+    "critical_defects": {
+      "total_positives": 7471,
+      "true_positives": 7471,
+      "false_negatives": 0,
+      "false_positives": 15341,
+      "recall": 1.0,
+      "precision": 0.3275030685604068
+    },
+    "non_critical_defects": {
+      "false_negatives": 0,
+      "false_positives": 17183
+    }
+  }
+}
