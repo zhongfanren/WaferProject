@@ -122,22 +122,37 @@ def compute_per_class_metrics(
     probs: np.ndarray,
     labels: np.ndarray,
     thresholds: np.ndarray,
+    weights: Dict[int, float],
+    per_class_risks: Dict[int, float],
 ) -> Dict[str, Dict[str, float]]:
     """计算每类 recall / precision / fnr。"""
     preds = (probs >= thresholds[np.newaxis, :]).astype(float)
+    n_samples = labels.shape[0]
     metrics: Dict[str, Dict[str, float]] = {}
     for class_index in range(labels.shape[1]):
         tp = int(((labels[:, class_index] == 1) & (preds[:, class_index] == 1)).sum())
         fn = int(((labels[:, class_index] == 1) & (preds[:, class_index] == 0)).sum())
         fp = int(((labels[:, class_index] == 0) & (preds[:, class_index] == 1)).sum())
+        tn = int(((labels[:, class_index] == 0) & (preds[:, class_index] == 0)).sum())
         recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
         precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
         fnr = fn / (tp + fn) if (tp + fn) > 0 else 0.0
+        fpr = fp / (fp + tn) if (fp + tn) > 0 else 0.0
         metrics[str(class_index)] = {
+            "threshold": float(thresholds[class_index]),
+            "weight": float(weights[class_index]),
             "recall": float(recall),
             "precision": float(precision),
             "fnr": float(fnr),
+            "fpr": float(fpr),
             "support": int(tp + fn),
+            "true_positives": int(tp),
+            "false_positives": int(fp),
+            "false_negatives": int(fn),
+            "true_negatives": int(tn),
+            "predicted_positive_labels": int(tp + fp),
+            "predicted_labels_per_wafer": float((tp + fp) / n_samples),
+            "risk_contribution": float(per_class_risks.get(class_index, 0.0)),
         }
     return metrics
 
@@ -158,6 +173,12 @@ def evaluate_scheme(
     ctrl = create_crc_controller_from_config(config)
     ctrl.use_finite_sample_correction = True
     result = ctrl.calibrate(cal_probs, cal_labels)
+    if result.per_class_lambdas is None:
+        raise ValueError("Weighted CRC requires per-class thresholds from calibration.")
+    if result.per_class_risks is None:
+        raise ValueError("Weighted CRC requires per-class risks from calibration.")
+    if result.adjusted_alpha is None:
+        raise ValueError("Weighted CRC requires an adjusted alpha from calibration.")
 
     threshold_vector = np.array(
         [result.per_class_lambdas[k] for k in range(config.model.num_classes)],
@@ -165,7 +186,13 @@ def evaluate_scheme(
     )
     test_risk = ctrl.compute_weighted_fnr(test_probs, test_labels, threshold_vector)
     test_per_class_risks = ctrl.compute_per_class_risks(test_probs, test_labels, threshold_vector)
-    per_class_metrics = compute_per_class_metrics(test_probs, test_labels, threshold_vector)
+    per_class_metrics = compute_per_class_metrics(
+        test_probs,
+        test_labels,
+        threshold_vector,
+        weights,
+        test_per_class_risks,
+    )
 
     critical_indices = config.get_critical_indices()
     preds = (test_probs >= threshold_vector[np.newaxis, :]).astype(float)
@@ -176,6 +203,10 @@ def evaluate_scheme(
         fp += int(((test_labels[:, idx] == 0) & (preds[:, idx] == 1)).sum())
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+    n_test = test_labels.shape[0]
+    critical_preds = preds[:, critical_indices]
+    pred_labels = int(critical_preds.sum())
+    reviewed_wafers = int((critical_preds.sum(axis=1) > 0).sum())
 
     return {
         "weights": {str(k): float(v) for k, v in weights.items()},
@@ -188,11 +219,24 @@ def evaluate_scheme(
             "per_class_risks": {str(k): float(v) for k, v in result.per_class_risks.items()},
         },
         "test": {
+            "num_samples": int(n_test),
             "empirical_weighted_fnr": float(test_risk),
             "risk_budget_alpha": float(config.crc.alpha),
             "risk_satisfied": bool(test_risk <= config.crc.alpha),
             "critical_recall": float(recall),
             "critical_precision": float(precision),
+            "critical_defects": {
+                "total_positives": int(tp + fn),
+                "true_positives": int(tp),
+                "false_positives": int(fp),
+                "false_negatives": int(fn),
+                "recall": float(recall),
+                "precision": float(precision),
+                "predicted_positive_labels": int(pred_labels),
+                "predicted_labels_per_wafer": float(pred_labels / n_test),
+                "reviewed_wafers": int(reviewed_wafers),
+                "wafer_review_rate": float(reviewed_wafers / n_test),
+            },
             "per_class_metrics": per_class_metrics,
             "per_class_risk_contribution": {str(k): float(v) for k, v in test_per_class_risks.items()},
         },
@@ -204,10 +248,26 @@ def summarize(seed_results: List[Dict[str, Any]]) -> Dict[str, Any]:
     summary: Dict[str, Dict[str, List[float]]] = {}
     for seed_result in seed_results:
         for scheme_name, payload in seed_result["schemes"].items():
-            summary.setdefault(scheme_name, {"risk": [], "recall": [], "precision": [], "satisfied": []})
+            summary.setdefault(
+                scheme_name,
+                {
+                    "risk": [],
+                    "recall": [],
+                    "precision": [],
+                    "predicted_labels_per_wafer": [],
+                    "wafer_review_rate": [],
+                    "satisfied": [],
+                },
+            )
             summary[scheme_name]["risk"].append(payload["test"]["empirical_weighted_fnr"])
             summary[scheme_name]["recall"].append(payload["test"]["critical_recall"])
             summary[scheme_name]["precision"].append(payload["test"]["critical_precision"])
+            summary[scheme_name]["predicted_labels_per_wafer"].append(
+                payload["test"]["critical_defects"]["predicted_labels_per_wafer"]
+            )
+            summary[scheme_name]["wafer_review_rate"].append(
+                payload["test"]["critical_defects"]["wafer_review_rate"]
+            )
             summary[scheme_name]["satisfied"].append(float(payload["test"]["risk_satisfied"]))
 
     aggregated: Dict[str, Any] = {}
@@ -225,6 +285,14 @@ def summarize(seed_results: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "mean": float(np.mean(metrics["precision"])),
                 "std": float(np.std(metrics["precision"])),
             },
+            "predicted_labels_per_wafer": {
+                "mean": float(np.mean(metrics["predicted_labels_per_wafer"])),
+                "std": float(np.std(metrics["predicted_labels_per_wafer"])),
+            },
+            "wafer_review_rate": {
+                "mean": float(np.mean(metrics["wafer_review_rate"])),
+                "std": float(np.std(metrics["wafer_review_rate"])),
+            },
             "risk_satisfied_rate": float(np.mean(metrics["satisfied"])),
         }
     return aggregated
@@ -235,7 +303,10 @@ def print_summary(summary: Dict[str, Any]):
     print("\n" + "=" * 96)
     print("Weighted CRC Summary")
     print("=" * 96)
-    print(f"{'Scheme':24s} | {'Risk(mean±std)':20s} | {'Recall':12s} | {'Precision':12s} | {'Sat':4s}")
+    print(
+        f"{'Scheme':24s} | {'Risk(mean±std)':20s} | {'Recall':12s} | "
+        f"{'Precision':12s} | {'Pred/wafer':12s} | {'Review':12s} | {'Sat':4s}"
+    )
     print("-" * 96)
     for scheme_name, metrics in summary.items():
         print(
@@ -243,6 +314,8 @@ def print_summary(summary: Dict[str, Any]):
             f"{metrics['test_empirical_weighted_fnr']['mean']:.6f}±{metrics['test_empirical_weighted_fnr']['std']:.6f} | "
             f"{metrics['critical_recall']['mean']:.4f}±{metrics['critical_recall']['std']:.4f} | "
             f"{metrics['critical_precision']['mean']:.4f}±{metrics['critical_precision']['std']:.4f} | "
+            f"{metrics['predicted_labels_per_wafer']['mean']:.4f}±{metrics['predicted_labels_per_wafer']['std']:.4f} | "
+            f"{metrics['wafer_review_rate']['mean']:.4f}±{metrics['wafer_review_rate']['std']:.4f} | "
             f"{metrics['risk_satisfied_rate']:.0%}"
         )
 
