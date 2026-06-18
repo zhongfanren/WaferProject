@@ -201,6 +201,10 @@ def evaluate_predictions(
     recall = tp / total_pos if total_pos > 0 else 0.0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
 
+    # 晶圆个数单位: 只要晶圆被判断有一个正标签及以上，就记一个数
+    critical_preds = preds[:, critical_indices]
+    n_wafers_with_positive = int((critical_preds.sum(axis=1) > 0).sum())
+
     return {
         "num_samples": n_test,
         "empirical_risk": float(risk),
@@ -213,6 +217,7 @@ def evaluate_predictions(
             "false_positives": fp,
             "recall": recall,
             "precision": precision,
+            "predicted_labels_per_wafer": float(n_wafers_with_positive / n_test),
         },
         "per_class_metrics": per_class_metrics,
         "per_class_risk_contribution": {
@@ -621,7 +626,7 @@ def load_model_and_data(config: ProjectConfig, model_path: str, seed: int):
 def main():
     parser = argparse.ArgumentParser(description="校准策略对照实验")
     parser.add_argument("--model", default="resnet18", help="模型名称")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62],
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62, 72, 82],
                         help="随机种子列表")
     parser.add_argument("--alpha", type=float, default=0.005, help="风险预算")
     parser.add_argument("--k-folds", type=int, default=5, help="交叉校准折数")

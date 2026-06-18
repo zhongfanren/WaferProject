@@ -135,7 +135,7 @@ def print_summary(summary: Dict[str, Any]):
 def main():
     parser = argparse.ArgumentParser(description="Unified model comparison")
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, help="模型名称列表")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42], help="评估 seed 列表")
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62, 72, 82], help="评估 seed 列表")
     parser.add_argument("--alpha", type=float, default=0.005, help="风险预算")
     args = parser.parse_args()
 

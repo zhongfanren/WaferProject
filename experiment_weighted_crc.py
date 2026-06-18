@@ -233,7 +233,7 @@ def evaluate_scheme(
                 "recall": float(recall),
                 "precision": float(precision),
                 "predicted_positive_labels": int(pred_labels),
-                "predicted_labels_per_wafer": float(pred_labels / n_test),
+                "predicted_labels_per_wafer": float(reviewed_wafers / n_test),
                 "reviewed_wafers": int(reviewed_wafers),
                 "wafer_review_rate": float(reviewed_wafers / n_test),
             },
@@ -323,7 +323,7 @@ def print_summary(summary: Dict[str, Any]):
 def main():
     parser = argparse.ArgumentParser(description="Weighted CRC experiment")
     parser.add_argument("--model", default="resnet18", help="模型名称")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62], help="随机种子列表")
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62, 72, 82], help="随机种子列表")
     parser.add_argument("--alpha", type=float, default=0.005, help="风险预算")
     args = parser.parse_args()
 

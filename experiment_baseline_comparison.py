@@ -175,6 +175,11 @@ def evaluate_predictions(
     recall = tp / total_pos if total_pos > 0 else 0.0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
 
+    # 晶圆个数单位: 只要晶圆被判断有一个正标签及以上，就记一个数
+    n_samples = labels.shape[0]
+    critical_preds = preds[:, critical_indices]
+    n_wafers_with_positive = int((critical_preds.sum(axis=1) > 0).sum())
+
     return {
         "empirical_risk": float(risk),
         "risk_budget_alpha": float(config.crc.alpha),
@@ -187,6 +192,7 @@ def evaluate_predictions(
             "false_positives": int(fp),
             "recall": float(recall),
             "precision": float(precision),
+            "predicted_labels_per_wafer": float(n_wafers_with_positive / n_samples),
         },
         "per_class_metrics": per_class_metrics,
         "per_class_risk_contribution": {
@@ -503,7 +509,7 @@ def print_summary(summary: Dict[str, Any]):
 def main():
     parser = argparse.ArgumentParser(description="Baseline comparison experiment")
     parser.add_argument("--model", default="resnet18", help="模型名称")
-    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62], help="随机种子列表")
+    parser.add_argument("--seeds", nargs="+", type=int, default=[42, 52, 62, 72, 82], help="随机种子列表")
     parser.add_argument("--alpha", type=float, default=0.005, help="风险预算")
     args = parser.parse_args()
 

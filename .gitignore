@@ -38,3 +38,4 @@ paper/
 *.toc
 
 .claude
+.mcp.json
