@@ -1,7 +1,7 @@
 """
 构建论文资产
 
-从 results 目录中读取最新实验结果，生成:
+从 results/legacy 目录中读取最新实验结果，生成:
 - LaTeX 表格 (.tex)
 - PNG 图 (.png)
 
@@ -22,8 +22,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-RESULTS_DIR = os.path.join(".", "results")
-ASSETS_DIR = os.path.join(RESULTS_DIR, "paper_assets")
+RESULTS_DIR = os.path.join("results", "legacy")
+ASSETS_DIR = os.path.join("results", "paper_assets")
 TABLES_DIR = os.path.join(ASSETS_DIR, "tables")
 FIGURES_DIR = os.path.join(ASSETS_DIR, "figures")
 DEFAULT_DEFECT_NAMES = [

@@ -12,8 +12,8 @@ import os
 from datetime import datetime
 from typing import Any, Dict
 
-from config import ProjectConfig
-from experiment_calibration_strategies import (
+from wafer.config import ProjectConfig
+from experiments.legacy.calibration_strategies import (
     load_model_and_data,
     run_kfold_cross_calibration,
 )

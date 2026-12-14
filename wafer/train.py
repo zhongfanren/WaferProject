@@ -17,11 +17,11 @@ from datetime import datetime
 import warnings
 warnings.filterwarnings('ignore')
 
-from config import ProjectConfig, get_device
-from dataset import WaferMapDataset
-from model import create_model, FocalLossMultiLabel, count_parameters
-from crc import create_crc_controller_from_config
-from inference import CRCInferencePipeline
+from wafer.config import ProjectConfig, get_device
+from wafer.dataset import WaferMapDataset
+from wafer.model import create_model, FocalLossMultiLabel, count_parameters
+from wafer.crc import create_crc_controller_from_config
+from wafer.inference import CRCInferencePipeline
 
 
 def set_seed(seed: int):

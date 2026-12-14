@@ -23,10 +23,10 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from config import ProjectConfig
-from crc import create_crc_controller_from_config
-from model import create_model
-from train import set_seed, load_data, create_data_splits
+from wafer.config import ProjectConfig
+from wafer.crc import create_crc_controller_from_config
+from wafer.model import create_model
+from wafer.train import set_seed, load_data, create_data_splits
 
 
 def load_data_and_predictions(

@@ -33,10 +33,10 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import ConcatDataset, DataLoader, Subset
 
-from config import ProjectConfig, get_device
-from model import FocalLossMultiLabel, create_model
-from train import create_data_splits, evaluate, load_data, set_seed, train_epoch
-from crc import ConformalRiskController, CRCResult, create_crc_controller_from_config
+from wafer.config import ProjectConfig, get_device
+from wafer.model import FocalLossMultiLabel, create_model
+from wafer.train import create_data_splits, evaluate, load_data, set_seed, train_epoch
+from wafer.crc import ConformalRiskController, CRCResult, create_crc_controller_from_config
 
 
 # =========================================================================
@@ -307,7 +307,7 @@ def extract_probabilities(
 
 
 def create_loss_function(config: ProjectConfig, multi_label: bool) -> nn.Module:
-    """创建与 train.py 一致的损失函数"""
+    """创建与 wafer/train.py 一致的损失函数"""
     if multi_label:
         if config.training.use_focal_loss:
             return FocalLossMultiLabel(gamma=config.training.focal_loss_gamma)
@@ -569,7 +569,7 @@ def load_model_and_data(config: ProjectConfig, model_path: str, seed: int):
     X, y, multi_label, num_classes = load_data(config)
     config.model.num_classes = num_classes
 
-    # 重建数据划分 (与 train.py 一致的 seed)
+    # 重建数据划分 (与 wafer/train.py 一致的 seed)
     config_for_split = deepcopy(config)
     config_for_split.training.seed = seed
     train_dataset, val_dataset, cal_dataset, test_dataset = create_data_splits(

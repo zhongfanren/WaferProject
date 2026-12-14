@@ -11,9 +11,9 @@ import torch.nn as nn
 from typing import Dict, List, Optional, Tuple, Union
 from dataclasses import dataclass, asdict
 
-from config import ProjectConfig, get_device
-from model import create_model
-from crc import ConformalRiskController, CRCResult, create_crc_controller_from_config
+from wafer.config import ProjectConfig, get_device
+from wafer.model import create_model
+from wafer.crc import ConformalRiskController, CRCResult, create_crc_controller_from_config
 
 
 @dataclass
@@ -468,7 +468,7 @@ def load_pipeline(
     """
     if isinstance(config_or_path, str):
         with open(config_or_path, 'r') as f:
-            from config import load_config_from_dict
+            from wafer.config import load_config_from_dict
             config = load_config_from_dict(json.load(f))
     else:
         config = config_or_path
@@ -484,7 +484,7 @@ def load_pipeline(
 
 if __name__ == "__main__":
     # 测试推理流水线
-    from config import ProjectConfig
+    from wafer.config import ProjectConfig
     
     print("=== 推理流水线测试 ===")
     

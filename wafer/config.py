@@ -97,7 +97,7 @@ class TrainingConfig:
     
     # 保存路径
     save_dir: str = './checkpoints'
-    results_dir: str = './results'
+    results_dir: str = './results/legacy'
 
 
 @dataclass 

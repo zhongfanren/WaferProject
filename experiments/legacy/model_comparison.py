@@ -19,9 +19,9 @@ from typing import Any, Dict, List
 
 import numpy as np
 
-from config import ProjectConfig
-from crc import create_crc_controller_from_config
-from experiment_baseline_comparison import evaluate_predictions, load_model_and_splits
+from wafer.config import ProjectConfig
+from wafer.crc import create_crc_controller_from_config
+from experiments.legacy.baseline_comparison import evaluate_predictions, load_model_and_splits
 
 
 DEFAULT_MODELS = ["simple_cnn", "resnet18", "convnext_tiny", "deit_s"]

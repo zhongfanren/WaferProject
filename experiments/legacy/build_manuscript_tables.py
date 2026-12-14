@@ -13,7 +13,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional
 import numpy as np
 
 
-RESULTS_DIR = "results"
+RESULTS_DIR = os.path.join("results", "legacy")
 TABLES_DIR = os.path.join("paper", "698db809eb4942e6c97f225e", "tables")
 DEFAULT_DEFECT_NAMES = [
     "Center",

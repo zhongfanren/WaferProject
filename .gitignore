@@ -20,7 +20,18 @@ data/*
 !data/.gitkeep
 checkpoints/*
 !checkpoints/.gitkeep
-results/paper_assets/
+# Historical JSONs already tracked under results/legacy stay in Git.
+/results/
+/local/
+*.pptx
+*.pt
+*.pth
+*.npz
+*.pkl
+*.zip
+*.partial
+.env
+.env.*
 
 # Paper sources and generated TeX assets
 paper/

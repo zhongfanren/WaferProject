@@ -28,10 +28,10 @@ import torch.nn.functional as F
 from sklearn.metrics import f1_score, precision_recall_curve
 from torch.utils.data import DataLoader
 
-from config import ProjectConfig, get_device
-from model import create_model
-from train import set_seed, load_data, create_data_splits
-from crc import create_crc_controller_from_config
+from wafer.config import ProjectConfig, get_device
+from wafer.model import create_model
+from wafer.train import set_seed, load_data, create_data_splits
+from wafer.crc import create_crc_controller_from_config
 
 
 def load_model_and_splits(
