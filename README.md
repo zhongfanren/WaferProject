@@ -1,6 +1,8 @@
-# WaferProject
+# WaferProject · Cost-sensitive CRC
 
-本分支研究晶圆缺陷判读中的成本与风险控制。给定缺陷分数、漏报和误报的代价，以及工程师可用的复核能力，程序决定哪些晶圆图送审、哪些留给模型自动处理。
+本分支研究多标签晶圆缺陷排查。给定任意已训练分类器的分数、误报和漏报价格，程序生成排查清单，用独立校准集控制每张晶圆真实缺陷中被漏掉的加权份额。模型无关指后处理不需要模型内部信息。不同模型仍需分别拟合分数映射、校准和评估。
+
+[方法推导、实验设计和复现步骤](docs/cost_crc.md) · [结果解读](docs/cost_crc_results.md)
 
 ## 快速检查
 
@@ -11,12 +13,14 @@ python -m pip install -r requirements.txt
 python -m unittest discover -v
 ```
 
-[完整复现指南](docs/reproduction.md) 包含两套数据的准备、训练、独立校准、策略重放和报表生成，也列出了旧脚本迁移后的命令。
+[原项目复现指南](docs/reproduction.md) 包含两套数据的准备、训练、独立校准和旧脚本迁移后的命令。人工复核课题保留在 `research/ijpr`，本轮无需运行。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
+| [wafer/cost_crc.py](wafer/cost_crc.py) | 只使用分数的成本敏感路径与 CRC 校准 |
+| [experiments/cost_crc/](experiments/cost_crc/) | 模型对照、成本和风险扫描、重划分、模拟与离线报表 |
 | [ijpr/](ijpr/) | 复核决策、次序统计量校准、按批次训练、成本与稳健性评估 |
 | [wafer/](wafer/) | 数据集、模型、训练、推理与 CRC 共用实现 |
 | [experiments/review/](experiments/review/) | 去重后的 MixedWM38 重训、复核与敏感性分析 |
@@ -26,6 +30,6 @@ python -m unittest discover -v
 
 ## 如何阅读结果
 
-重点区分每张图漏掉任一标签的风险、漏报标签个数和送审比例。成本对照基于可修改的假设，实际使用前需验证人工纠错能力、工时和各类错误代价。
+区分真实缺陷的加权漏报份额、每张图漏掉任一标签的概率和漏报标签个数。成本对照使用假设价格，统计保证只涉及指定风险的期望。
 
 原始数据、训练权重、新实验输出、投影片和论文材料均保留在本地。数据使用请遵循原发布方的条款与 [MIR-WM811K 引用说明](ijpr/NOTICE.txt)。
