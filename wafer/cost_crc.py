@@ -87,12 +87,18 @@ class Rule:
 
 def calibrate(values, y, weights, alpha, *, floor=-np.inf):
     """First feasible nested set. Include all ties at the threshold."""
+    if not 0 < alpha < 1:
+        raise ValueError("Expected 0 < alpha < 1")
+    return _with_budget(values, y, weights, (len(y) + 1) * alpha - 1, floor)
+
+
+def _with_budget(values, y, weights, budget, floor):
+    """Loss budget in units of total calibration mass, not a fraction."""
     values = _matrix(values)
     loss = shares(y, weights)
-    if values.shape != loss.shape or not 0 < alpha < 1 or np.isnan(floor):
-        raise ValueError("Incompatible shape, alpha or floor")
+    if values.shape != loss.shape or np.isnan(floor):
+        raise ValueError("Incompatible shape or floor")
     n, k = values.shape
-    budget = (n + 1) * alpha - 1
     if budget < 0:
         return Rule(np.inf, k)  # deterministic full set, including unseen labels
     active = loss > 0
@@ -103,6 +109,29 @@ def calibrate(values, y, weights, alpha, *, floor=-np.inf):
     i = np.searchsorted(cumulative, budget, side="right")
     cut = v[order[i]] if i < len(v) else -np.inf
     return Rule(float(max(floor, cut)), k)
+
+
+def joint_budget(n, alpha, delta):
+    """KL lower-tail inversion intersected with CRC. Negative means report all."""
+    if n < 1 or not (0 < alpha < 1 and 0 < delta < 1):
+        raise ValueError("Need n >= 1 and interior risk/confidence parameters")
+    target = -np.log(delta) / n
+    if -np.log1p(-alpha) < target:
+        return -1.
+    lo, hi = 0., alpha
+    for _ in range(55):
+        x = (lo + hi) / 2
+        kl = x*np.log(x/alpha) + (1-x)*(np.log1p(-x)-np.log1p(-alpha))
+        if kl >= target:
+            lo = x
+        else:
+            hi = x
+    return min((n+1)*alpha-1, n*lo)
+
+
+def calibrate_confident(values, y, weights, alpha, delta=.05, *, floor=0.):
+    """Add a one-path high-probability bound under IID calibration and deployment."""
+    return _with_budget(values, y, weights, joint_budget(len(y), alpha, delta), floor)
 
 
 @dataclass(frozen=True)
@@ -116,7 +145,7 @@ class CostCRC:
 
     @classmethod
     def fit(cls, val_scores, val_labels, cal_scores, cal_labels, *,
-            weights, miss, false_alarm=1., alpha=.005, mapping="original"):
+            weights, miss, false_alarm=1., alpha=.005, mapping="original", delta=None):
         if mapping == "original":
             mapper = fit_mapper(val_scores, val_labels)
             p = probabilities(mapper, cal_scores)
@@ -130,7 +159,8 @@ class CostCRC:
         for v in (w, fn, fp):
             v.setflags(write=False)
         d = priority(p, w, fn, fp)
-        rule = calibrate(d, cal_labels, w, alpha, floor=0.)
+        rule = (calibrate(d, cal_labels, w, alpha, floor=0.) if delta is None else
+                calibrate_confident(d, cal_labels, w, alpha, delta, floor=0.))
         return cls(mapper, w, fn, fp, rule)
 
     def predict(self, scores):

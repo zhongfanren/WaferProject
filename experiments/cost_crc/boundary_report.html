@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风险预算与排查成本 · 第三轮</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f4f3;color:#163749;font:15px/1.7 "Microsoft YaHei",sans-serif;max-width:1100px;padding:26px 20px;margin:auto}
+header{border-left:5px solid #006f60;padding-left:18px}h1{font-size:clamp(23px,4vw,32px);margin:0}h2{font-size:18px;margin:0}small{color:#007364}
+p{margin:6px 0;color:#46606c}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+select{padding:6px;color:inherit;font:inherit;border-radius:4px;background:white;border:1px solid #859fa8}
+section{padding:20px;border-radius:10px;background:white;overflow:auto;margin-top:16px}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #e6eaea;text-align:right;padding:8px 10px}th{color:#426575}th:first-child,td:first-child{text-align:left}
+b{color:#006556}.warn{color:#a44819}.bar{display:flex;min-width:125px;height:16px}i{background:#25877b}em{background:#e4ad4a}.dot{width:12px;height:12px;display:inline-block}
+.neg{background:#e1f5ef;color:#05574b}.pos{background:#fff0e4;color:#943f14}
+</style>
+<header><small>MixedWM38　 /　2026-12-15　 /　开发研究</small>
+<h1>收紧风险预算，哪些排查决定会改变？</h1>
+<p>同一组类别概率，两种清单排序。每次测试 5,549 片。相同分类器与划分下进行配对。</p></header>
+<nav>
+<label>预算　<select id="a"><option value=".001">0.10%</option><option value=".0025">0.25%</option><option value=".005" selected>0.50%</option><option value=".01">1.00%</option><option value=".02">2.00%</option></select></label>
+<label>比较排序时采用　<select id="mode"><option value="CRC">期望保证</option><option value="KL95">期望保证 + 单路径 95%</option></select></label>
+<label>分析样本　<select id="sample"><option value="">5 个主划分</option><option value="_rep">500 个重划分</option></select></label>
+</nav>
+<p>每项误报计 1，每项漏报计类别权重乘 10。主风险是每张图漏掉的真实缺陷加权份额，正常片记 0。价格为情景假设。</p>
+<section><h2>份额排序与简单比值排序</h2><p id="note"></p><div id="rank"></div>
+<p>差额为 Context 减 ContextRatio。绿色为成本下降，橙色为成本上升。比较使用相同预算，实测风险可能不同。</p>
+<div id="grid"></div></section>
+<section><h2>主划分中互换了哪些标签？</h2><p>每个配置合计五个测试划分，仅随预算和保证方式变化。新增、移除都以简单比值为参照。</p>
+<div id="swaps"></div><p id="bill"></p></section>
+<section><h2>对份额排序追加单路径 95% 保证的代价</h2>
+<p>在同一个预算下固定比较两种保证。超预算比例来自测试均值，不能直接解释为总体风险违约概率。</p>
+<div id="policy"></div><p id="cap"></p></section>
+<section><h2>已知三标签总体 · 超额成本由哪两部分组成？</h2>
+<p>固定预算 3.5%，采用近似份额。<i class="dot"></i> 局部错选　<em class="dot"></em> 风险预算余量。条长为各项占比。</p><div id="bounds"></div>
+<p>逐项上界利用了已知分布。晶圆基准缺少真实后验，无法直接使用这个数值。</p></section>
+<section><h2>等误差反例 · 误差的位置影响经济后果</h2><p>连续单标签例子，两种扰动的风险质量加权均方误差均为 0.006944。表内增量相对于没有扰动的同规模校准。</p>
+<div id="example"></div></section>
+<p>重复划分共享样本，两种 ResNet 同属一类架构。95% 保证依赖固定路径和独立同分布假设。它不覆盖事后选择的最优组合。</p>
+<script>
+const panels={{panels}},swaps={{swap}},costs={{costs}},examples={{examples}};
+const models=['ResNet64','ResNet256','CNN','Trees'],alphas=[.001,.0025,.005,.01,.02];
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(3)+'%',f=x=>x.toFixed(5);
+const color=x=>'<span class="'+(x>1e-10?'pos':x< -1e-10?'neg':'')+'">'+f(x)+'</span>';
+function table(id,header,rows){
+ el(id).innerHTML='<table><tr>'+header.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+}
+function draw(){
+ const alpha=+el('a').value,mode=el('mode').value,ext=el('sample').value,c='cost'+ext,r='risk'+ext,o='over'+ext;
+ const get=(m,h='Context',a=alpha,s=mode)=>panels.find(x=>x.model===m&&x.alpha===a&&x.mode===s&&x.method===h);
+ const risk=v=>v>alpha?'<span class="warn">'+pct(v)+'</span>':pct(v);
+ el('note').textContent=get(models[0]).fallback?'本情景校准量不足，所有规则都回退到报告全部八类。':'两种排序使用相同的经济起点。每个规则独立校准。';
+ table('rank',['配置','比值成本','份额成本','差额','比值风险','份额风险'],models.map(m=>{
+   const x=get(m),y=get(m,'ContextRatio');return [m,f(y[c]),f(x[c]),color(x[c]-y[c]),risk(y[r]),risk(x[r])];
+ }));
+ table('grid',['成本差 / 预算',...alphas.map(pct)],models.map(m=>[m,...alphas.map(a=>color(get(m,'Context',a)[c]-get(m,'ContextRatio',a)[c]))]));
+ const z=swaps.filter(x=>x.alpha===alpha&&x.mode===mode);
+ table('swaps',['模型','新增真标签','移除真标签','新增误报','移除误报','漏报成本差','总成本差'],z.map(x=>[x.model,x.in_tp,x.out_tp,x.in_fp,x.out_fp,x.out_value-x.in_value,x.in_fp-x.out_fp+x.out_value-x.in_value]));
+ const sum=k=>z.reduce((a,b)=>a+b[k],0);
+ el('bill').textContent='20 组评估合计，误报成本变化 '+(sum('in_fp')-sum('out_fp'))+'，漏报成本变化 '+(sum('out_value')-sum('in_value'))+'。包含重复样本。';
+ table('policy',['配置','CRC 成本','95% 成本','成本涨幅','95% 风险','CRC 超预算','95% 超预算'],models.map(m=>{
+   const x=get(m,'Context',alpha,'CRC'),y=get(m,'Context',alpha,'KL95');
+   return [m,f(x[c]),f(y[c]),pct(y[c]/x[c]-1),risk(y[r]),pct(x[o]),pct(y[o])];
+ }));
+ el('cap').textContent='相对熵下尾界在零经验损失时至少需要 '+Math.ceil(Math.log(.05)/Math.log1p(-alpha))+' 个独立校准单位。当前为 2,775。';
+}
+table('bounds',['校准量','占比','错选','余量','数值超额','原上界','逐项上界'],costs.filter(x=>x.method==='Proxy').map(x=>[x.n,'<div class="bar"><i style="width:'+pct(x.local/x.gap)+'"></i><em style="width:'+pct(x.reserve/x.gap)+'"></em></div>',...[x.local,x.reserve,x.gap,x.old_bound,x.crossing_upper].map(f)]));
+table('example',['校准量','原始超额成本','样本量 × 超额成本','边界附近交换增量','远离边界交换增量'],examples.map(x=>[x.n,x.gap.toPrecision(5),f(x.scaled),x.near_increment.toPrecision(4),x.far_increment<1e-13?'小于 1e-13':x.far_increment.toPrecision(4)]));
+document.querySelectorAll('select').forEach(x=>x.onchange=draw);draw();
+</script></html>
