@@ -2,7 +2,7 @@
 
 本分支研究多标签晶圆缺陷排查。给定任意已训练分类器的分数、误报和漏报价格，程序生成排查清单，用独立校准集控制每张晶圆真实缺陷中被漏掉的加权份额。模型无关指后处理不需要模型内部信息。不同模型仍需分别拟合分数映射、校准和评估。
 
-[方法推导、实验设计和复现步骤](docs/cost_crc.md) · [结果解读](docs/cost_crc_results.md)
+[方法与接口](docs/cost_crc.md) · [第一轮结果](docs/cost_crc_results.md) · [第二轮跨标签校正与对照](docs/conditional_results.md) · [有限样本成本界](docs/finite_cost.md)
 
 ## 快速检查
 
@@ -20,6 +20,7 @@ python -m unittest discover -v
 | 路径 | 内容 |
 |---|---|
 | [wafer/cost_crc.py](wafer/cost_crc.py) | 只使用分数的成本敏感路径与 CRC 校准 |
+| [wafer/conditional.py](wafer/conditional.py) | 同片多标签分数校正与风险份额估计 |
 | [experiments/cost_crc/](experiments/cost_crc/) | 模型对照、成本和风险扫描、重划分、模拟与离线报表 |
 | [ijpr/](ijpr/) | 复核决策、次序统计量校准、按批次训练、成本与稳健性评估 |
 | [wafer/](wafer/) | 数据集、模型、训练、推理与 CRC 共用实现 |

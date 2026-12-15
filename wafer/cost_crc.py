@@ -1,5 +1,9 @@
 """Score-only post-processing. Smaller priority values enter the prediction set earlier."""
 from dataclasses import dataclass
+from typing import TYPE_CHECKING, Union
+
+if TYPE_CHECKING:
+    from .conditional import ScoreMapper
 
 import numpy as np
 from scipy.special import logit
@@ -104,7 +108,7 @@ def calibrate(values, y, weights, alpha, *, floor=-np.inf):
 @dataclass(frozen=True)
 class CostCRC:
     """A fitted, score-only decision rule. Supply disjoint validation and calibration sets."""
-    mapper: LogisticRegression
+    mapper: Union[LogisticRegression, "ScoreMapper"]
     weights: np.ndarray
     miss: np.ndarray
     false_alarm: np.ndarray
@@ -112,9 +116,16 @@ class CostCRC:
 
     @classmethod
     def fit(cls, val_scores, val_labels, cal_scores, cal_labels, *,
-            weights, miss, false_alarm=1., alpha=.005):
-        mapper = fit_mapper(val_scores, val_labels)
-        p = probabilities(mapper, cal_scores)
+            weights, miss, false_alarm=1., alpha=.005, mapping="original"):
+        if mapping == "original":
+            mapper = fit_mapper(val_scores, val_labels)
+            p = probabilities(mapper, cal_scores)
+        elif mapping in ("slope", "context"):
+            from .conditional import ScoreMapper
+            mapper = ScoreMapper.fit(val_scores, val_labels, context=mapping == "context")
+            p = mapper.predict(cal_scores)
+        else:
+            raise ValueError("mapping must be original, slope or context")
         w, fn, fp = (_vector(v, p.shape[1]).copy() for v in (weights, miss, false_alarm))
         for v in (w, fn, fp):
             v.setflags(write=False)
@@ -123,5 +134,6 @@ class CostCRC:
         return cls(mapper, w, fn, fp, rule)
 
     def predict(self, scores):
-        p = probabilities(self.mapper, scores)
+        p = (probabilities(self.mapper, scores) if isinstance(self.mapper, LogisticRegression)
+             else self.mapper.predict(scores))
         return self.rule.predict(priority(p, self.weights, self.miss, self.false_alarm))

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二轮 · 成本敏感 CRC 对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f6;color:#203947;font:15px/1.65 "Microsoft YaHei",sans-serif;margin:auto;padding:26px 20px;max-width:1100px}
+header{border-left:5px solid #077c72;padding-left:16px}h1{font-size:clamp(22px,4vw,32px);margin:.1em 0}
+h2{font-size:18px;margin:0 0 8px}p{color:#486373;margin:7px 0}small{color:#076859}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}select{border:1px solid #a3bdc5;background:white;font:inherit;padding:6px;color:inherit}
+section{background:white;border-radius:10px;margin:18px 0;padding:21px;overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e9eeef}th:first-child,td:first-child{text-align:left}th{color:#547180}
+.pos{color:#95461b;background:#fff2e8}.neg{color:#00644f;background:#d9f4eb}.hot{font-weight:600;color:#00776a}.warn{color:#b3521c}
+</style>
+<header><small>MixedWM38　 /　2026-12-15　 /　开发面板</small><h1>标签之间的信息能降低排查成本吗？</h1>
+<p>同一分类器的一组输出分数，分别改变概率估计与标签进入清单的次序。每个配置含 5 个划分，每次测试 5,549 张图。</p></header>
+<nav><label>成本　<select id="sc"><option value="main">异质 × 10</option><option value="equal">等权 × 10</option><option value="low">异质 × 2</option><option value="high">异质 × 50</option></select></label>
+<label>预算　<select id="a"><option value=".001">0.10%</option><option value=".0025">0.25%</option><option value=".005" selected>0.50%</option><option value=".01">1.00%</option><option value=".02">2.00%</option></select></label>
+<label>细看　<select id="m"><option>CNN</option><option>ResNet64</option><option>ResNet256</option><option>Trees</option></select></label>
+<label>对照　<select id="ref"><option>CostCRC</option><option>ContextRatio</option><option>ContextShared</option><option>Shared</option><option>PatternFull</option><option>Slope</option></select></label></nav>
+<p>误报单价 1，漏报单价为倍率乘类别权重。异质情景下 Near-full、Scratch、Random 权重依次为 4、2、3，其余取 1。所有价格均为模拟报价。</p>
+<section><h2 id="title"></h2><div id="comparison"></div><p>节省率根据两组平均成本计算。风险指真实缺陷中漏掉的加权份额，正常片计 0。超预算为测试集均值高于所选预算的次数。</p></section>
+<section><h2>预算变化时的单片成本差</h2><div id="heat"></div><p>本轮 Context 减对照，绿色代表成本下降，橙色代表上升。比较使用同一目标预算，实测风险可能不同。</p></section>
+<section><h2 id="model"></h2><div id="all"></div>
+<p>Shared 使用原始共享阈值，CostCRC 是上一轮。Product、Conditional、Direct 只换风险份额估计，Pattern 系列显式修正标签组合概率。Slope 允许类别斜率不同，Context 还加入同片其他类别分数及不确定性。Shared 后缀按概率扩张，Ratio 使用价值成本比，Proxy 使用上一轮近似。各方法均独立做 CRC 校准。</p></section>
+<section><h2>固定主情景 · 异质 × 10，预算 0.5%</h2><p id="fixed"></p>
+<div id="rep"></div><p>固定训练和验证结果，每个模型共 500 次有重叠的重划分。超预算频率不是部署失败概率。</p>
+<div id="cls"></div><p>按类别计数为五个主划分的合计，样本有重叠。总风险保证不能推导为逐类保证。</p></section>
+<p>两种 ResNet 同属一个架构。试验用于方法开发，尚无独立新批次。CRC 在固定路径和可交换条件下提供期望风险保证。</p>
+<script>
+const data={{runs}},rep={{resplits}},cls={{counts}};
+const el=k=>document.getElementById(k),pct=v=>(100*v).toFixed(3)+'%',f=v=>v.toFixed(5);
+const models=['ResNet64','ResNet256','CNN','Trees'],aa=[.001,.0025,.005,.01,.02];
+const sum=(d,k)=>d.reduce((s,r)=>s+Number(r[k]),0),avg=(d,k)=>sum(d,k)/d.length;
+const shade=(v,word)=>'<span class="'+(v<-1e-8?'neg':v>1e-8?'pos':'')+'">'+word+'</span>';
+function table(id,h,rows){el(id).innerHTML='<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr class="'+(r[0]==='Context'?'hot':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'}
+function draw(){
+ const a=+el('a').value,sc=el('sc').value,m=el('m').value,b=el('ref').value;
+ const get=(model,method,alpha=a)=>data.filter(r=>r.alpha===alpha&&r.scenario===sc&&r.method===method&&r.model===model);
+ const risk=x=>x>a?'<span class="warn">'+pct(x)+'</span>':pct(x);
+ el('title').textContent='Context 与 '+b+' 的配对结果';
+ table('comparison',['配置','对照成本','本轮成本','节省率','对照风险','本轮风险','本轮超预算'],models.map(k=>{
+   const x=get(k,'Context'),y=get(k,b),v=avg(x,'cost'),o=avg(y,'cost');
+   return [k,f(o),f(v),shade(v-o,pct(1-v/o)),risk(avg(y,'risk')),risk(avg(x,'risk')),x.filter(r=>r.risk>a).length+'/5'];
+ }));
+ table('heat',['模型',...aa.map(pct)],models.map(k=>[k,...aa.map(z=>{
+   let v=avg(get(k,'Context',z),'cost')-avg(get(k,b,z),'cost');return shade(v,f(v));
+ })]));
+ el('model').textContent=m+' · 14 个独立校准的对照';
+ table('all',['方法','平均成本','风险','超预算','种子 42','52','62','72','82'],[...new Set(data.map(r=>r.method))].map(k=>{
+  const x=get(m,k).sort((u,v)=>u.seed-v.seed);
+  return [k,f(avg(x,'cost')),risk(avg(x,'risk')),x.filter(r=>r.risk>a).length+'/5',...x.map(r=>f(r.cost))];
+ }));
+ el('fixed').textContent=m+' · 仅随模型与对照选择变化';
+ table('rep',['方法','重划分平均成本','风险','超预算比例','成本 90 分位'],rep.filter(r=>r.model===m&&[b,'Context'].includes(r.method)).map(r=>[r.method,f(r.cost),pct(r.risk),pct(r.over),f(r.cost90)]));
+ table('cls',['类别','阳性','对照漏报','本轮漏报','对照误报','本轮误报'],cls.filter(r=>r.model===m&&r.method==='Context').map(x=>{
+   const y=cls.find(r=>r.model===m&&r.label===x.label&&r.method===b);
+   return [x.label,x.n,y.fn,x.fn,y.fp,x.fp];
+ }));
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=draw);draw();
+</script></html>
