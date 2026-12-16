@@ -8,12 +8,16 @@
 
 ## 快速检查
 
-从仓库根目录执行。单元测试只用合成样本，无需下载数据或模型。
+从仓库根目录执行。测试使用合成样本和仓库内的汇总记录，无需下载数据或模型。
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -v
 ```
+
+## 复现成本敏感 CRC 论文图表
+
+运行 `python -m experiments.cost_crc.paper`，从随仓库提供的汇总记录生成 7 张表和图 1。输出位于 `results/cost_crc/paper/`。见[图表对应关系、轻量依赖与完整复现实验步骤](reports/cost_crc/README.md)。
 
 [原项目复现指南](docs/reproduction.md) 包含两套数据的准备、训练、独立校准和旧脚本迁移后的命令。人工复核课题保留在 `research/ijpr`，本轮无需运行。
 
@@ -35,4 +39,4 @@ python -m unittest discover -v
 
 区分真实缺陷的加权漏报份额、每张图漏掉任一标签的概率和漏报标签个数。成本对照使用假设价格。默认 CRC 控制指定风险的期望。对预先固定的路径，在独立同分布条件下可用 `delta=0.05` 额外控制总体风险越界概率。
 
-原始数据、训练权重、新实验输出、投影片和论文材料均保留在本地。数据使用请遵循原发布方的条款与 [MIR-WM811K 引用说明](ijpr/NOTICE.txt)。
+仓库包含复现图表所需的汇总数据和实验报告。原始数据、训练权重、逐样本分数、投影片和论文源文件均保留在本地。数据使用请遵循原发布方的条款与 [MIR-WM811K 引用说明](ijpr/NOTICE.txt)。
